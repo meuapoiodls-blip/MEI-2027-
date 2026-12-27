@@ -255,7 +255,7 @@ export function CalculatorsSection() {
               >
                 {MONTHS_PT.map((m) => (
                   <option key={m.value} value={m.value}>
-                    {m.value} — {m.label}
+                    {m.value}. {m.label}
                   </option>
                 ))}
               </select>
@@ -505,6 +505,7 @@ export function CalculatorsSection() {
                     %
                   </span>
                 </div>
+                <p className="text-xs text-slate-500">Padrão no exemplo: 10%</p>
               </div>
 
               <div className="space-y-2">
@@ -513,7 +514,7 @@ export function CalculatorsSection() {
                     htmlFor="hon-margem"
                     className="block text-sm font-medium text-slate-800"
                   >
-                    Margem desejada
+                    Margem desejada (%)
                   </label>
                   <span className="text-sm font-bold text-[#1D63FF] tabular-nums">
                     {margemPercent}%
@@ -535,6 +536,7 @@ export function CalculatorsSection() {
                     <span>25%</span>
                     <span>50%</span>
                   </div>
+                  <p className="mt-1 text-xs text-slate-500">Padrão no exemplo: 20%</p>
                 </div>
               </div>
             </div>

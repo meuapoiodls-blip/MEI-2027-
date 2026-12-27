@@ -234,7 +234,7 @@ function drawCoverPage(doc: jsPDF) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
   doc.setTextColor(255, 255, 255);
-  doc.text('PLANO COMPLETO  ·  11 CAPÍTULOS  ·  SCRIPTS E CALENDÁRIO', MARGIN_X, 280);
+  doc.text('11 CAPÍTULOS  ·  SCRIPTS DE WHATSAPP  ·  CALENDÁRIO 2027', MARGIN_X, 280);
 }
 
 function drawBackCover(doc: jsPDF) {
@@ -1039,7 +1039,7 @@ export function buildEbookPdfDocument(): {
   });
 
   doc.setProperties({
-    title: 'MEI 2027 Sem Travar — guia rápido do contador',
+    title: 'MEI 2027 Sem Travar: guia rápido do contador',
     subject: 'Guia completo MEI 2027 para contadores',
     author: 'MEI 2027 Sem Travar',
   });

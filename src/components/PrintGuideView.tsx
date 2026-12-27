@@ -204,8 +204,8 @@ export function PrintGuideView() {
                   <ul className="border border-slate-300 rounded-lg divide-y divide-slate-200">
                     {group.entries.map((entry) => (
                       <li key={entry.id} className="p-2.5 text-xs">
-                        <strong className="text-[#1D63FF]">{entry.dateLabel}</strong> —{' '}
-                        <strong>{entry.title}:</strong> {entry.description}
+                        <strong className="text-[#1D63FF]">{entry.dateLabel}</strong>:{' '}
+                        <strong>{entry.title}.</strong> {entry.description}
                       </li>
                     ))}
                   </ul>

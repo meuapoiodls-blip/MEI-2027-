@@ -6,7 +6,8 @@ import type {
   WhatsappScript,
 } from '../types/guide';
 
-export const APP_TITLE = 'MEI 2027 Sem Travar — guia rápido do contador';
+export const APP_TITLE = 'MEI 2027 Sem Travar';
+export const APP_TITLE_FULL = 'MEI 2027 Sem Travar: guia rápido do contador';
 export const APP_SUBTITLE = 'Responda seu cliente MEI sem travar. Atualizado para 2027.';
 export const FOOTER_DISCLAIMER =
   'Guia de consulta rápida revisado em dezembro/2026 com base na LC nº 238/2026, Resoluções CGSN nº 195 e nº 198/2026, Portaria Conjunta RFB/PGFN nº 740/2026 e Decretos nº 13.140 e nº 13.219/2026. Confira valores e prazos nas fontes oficiais antes de orientar o cliente. Não substitui análise individual.';
@@ -75,15 +76,15 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['janeiro-2027'],
     categoryLabel: 'Janeiro 2027',
     shortAnswer:
-      'O limite anual do MEI geral é de R$ 81 mil em 2026, R$ 110 mil em 2027 e R$ 140 mil em 2028 (Lei Complementar nº 238, de 21/10/2026). Em 2027, a média mensal de referência é R$ 9.166,67. Atenção: o teto do MEI caminhoneiro não foi alterado e segue em R$ 251.600,00.',
+      'O limite anual do MEI geral é de R$ 81 mil em 2026, R$ 110 mil em 2027 e R$ 140 mil em 2028 (Lei Complementar nº 238, de 21/10/2026). Em 2027, a média mensal de referência é R$ 9.166,67. Para MEI caminhoneiro, o teto segue em R$ 251.600,00.',
     steps: [
-      'Confirme primeiro se o cliente é MEI geral ou MEI caminhoneiro (art. 18-F não mudou: teto continua R$ 251.600,00, com faixa de até 20% em R$ 301.920,00).',
+      'Confirme primeiro se o cliente é MEI geral ou MEI caminhoneiro (o art. 18-F não mudou: teto continua R$ 251.600,00, com faixa de até 20% em R$ 301.920,00).',
       'Para o MEI geral, confira o ano de referência: R$ 81 mil vale para 2026; R$ 110 mil começa em 01/01/2027; R$ 140 mil começa em 2028.',
       'Se o cliente começou a atividade em 2027, calcule o teto proporcional: R$ 9.166,67 por mês de atividade (fração de mês conta como mês inteiro).',
       'A dispensa de escrituração contábil do empresário individual também foi alinhada ao teto de R$ 110.000,00.',
     ],
     clientMessage:
-      'Olá, [Nome]. Para 2027, o novo teto anual do MEI geral passou para R$ 110 mil (média mensal de referência de R$ 9.166,67), e em 2028 sobe para R$ 140 mil (LC nº 238/2026). Em 2026 o limite continua sendo R$ 81 mil. Se o CNPJ começou no meio do ano, o teto é proporcional aos meses de atividade (fração de mês conta como mês inteiro). Para MEI caminhoneiro, o teto continua em R$ 251.600,00.',
+      'Olá, [Nome]. Passando para te trazer uma boa notícia: em 2027 o limite de faturamento do MEI geral sobe para R$ 110 mil por ano, e em 2028 passa para R$ 140 mil. Em 2026 ainda vale R$ 81 mil, e se o CNPJ foi aberto no meio do ano o limite é proporcional. Pode ficar tranquilo que eu vou acompanhando seu acumulado com você durante todo o ano.',
     deadline: 'Vigência do teto de R$ 110 mil: a partir de 01/01/2027',
     extraType: 'teto-comparison',
     actionLink: {
@@ -117,19 +118,19 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['janeiro-2027', 'desenquadramento'],
     categoryLabel: 'Janeiro 2027 · Desenquadramento',
     shortAnswer:
-      'Pela Resolução CGSN nº 198/2026 (art. 144-G), quem estourou o teto de 2026 em até 20% (faturou até R$ 97.200,00) continua ou volta automaticamente ao SIMEI em 01/01/2027, sem nova opção, cumpridos os demais requisitos — mas ainda precisa recolher o imposto sobre o excesso de 2026.',
+      'Pela Resolução CGSN nº 198/2026 (art. 144-G), quem estourou o teto de 2026 em até 20% (faturou até R$ 97.200,00) continua ou volta automaticamente ao SIMEI em 01/01/2027, cumpridos os demais requisitos, mas ainda recolhe o imposto sobre o excesso de 2026.',
     steps: [
       'Confira o faturamento total de 2026 para confirmar se ficou entre R$ 81.000,01 e R$ 97.200,00 (ou proporcional para quem abriu no meio de 2026).',
       'Verifique se o cliente cumpre os demais requisitos para permanecer no SIMEI.',
-      'Avise o cliente que, apesar da permanência/retorno automático em 2027, os tributos incidentes sobre o valor excedente de 2026 ainda devem ser apurados e recolhidos (junto à DASN-SIMEI).',
+      'Avise o cliente que, apesar da permanência ou retorno automático em 2027, os tributos incidentes sobre o valor excedente de 2026 ainda devem ser apurados e recolhidos (junto à DASN-SIMEI).',
       'Confirme a situação cadastral no Consulta Optantes, no Portal do Simples Nacional, em janeiro de 2027.',
     ],
     clientMessage:
-      'Olá, [Nome]. Como seu faturamento de 2026 ficou acima de R$ 81 mil, mas dentro do limite de até 20% (até R$ 97.200), pela Resolução CGSN nº 198/2026 você segue/retorna automaticamente ao SIMEI em 01/01/2027, sem precisar fazer nova opção (cumpridos os demais requisitos). Apenas o imposto sobre o valor excedente de 2026 precisa ser recolhido na apuração da declaração anual. Vou conferir no Consulta Optantes e te confirmo.',
+      'Olá, [Nome]. Como seu faturamento de 2026 ficou dentro da faixa de até 20% acima do teto antigo (até R$ 97.200), a regra de transição permite que você continue ou retorne automaticamente ao MEI em 01/01/2027, sem precisar fazer novo pedido, desde que cumpra os demais requisitos. Só precisaremos acertar o imposto referente ao que passou do limite em 2026. Vou conferir seu cadastro e te retorno.',
     deadline: 'Retorno/permanência automática em 01/01/2027',
     warningTitle: 'Não esquecer do excedente de 2026',
     warning:
-      'A manutenção/retorno automático ao SIMEI em 2027 não dispensa o recolhimento dos tributos incidentes sobre o valor que ultrapassou o teto em 2026 (apurados na DASN-SIMEI).',
+      'A manutenção ou retorno automático ao SIMEI em 2027 não dispensa o recolhimento dos tributos incidentes sobre o valor que ultrapassou o teto em 2026 (apurados na DASN-SIMEI).',
     keywords: [
       'reenquadramento',
       'automático',
@@ -155,7 +156,7 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['janeiro-2027', 'desenquadramento'],
     categoryLabel: 'Janeiro 2027 · Desenquadramento',
     shortAnswer:
-      'Quem faturou em 2026 acima de 20% do teto antigo, mas até R$ 110.000,00, tem desenquadramento retroativo de 2026 (regularizando o período como Simples Nacional), e pode solicitar novo enquadramento no SIMEI de 4 a 29 de janeiro de 2027 pelo Portal do Simples Nacional (Resolução CGSN nº 198/2026, art. 144-G).',
+      'Quem faturou em 2026 acima de 20% do teto antigo, mas até R$ 110.000,00, tem desenquadramento retroativo de 2026 (regularizando como Simples Nacional) e pode pedir novo enquadramento no SIMEI de 4 a 29 de janeiro de 2027 pelo Portal do Simples Nacional.',
     steps: [
       'Confirme o faturamento de 2026: deve estar entre R$ 97.200,01 e R$ 110.000,00 (proporcional para abertura em 2026). Acima de R$ 110 mil em 2026 não pode optar pelo SIMEI em janeiro de 2027.',
       'Oriente a regularização retroativa do período de 2026 como Microempresa (ME) no Simples Nacional.',
@@ -163,7 +164,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Consulte a situação no Consulta Optantes e formalize a opção pelo SIMEI no Portal do Simples Nacional entre 4 e 29 de janeiro de 2027.',
     ],
     clientMessage:
-      'Olá, [Nome]. Pela regra de transição de 2027 (Resolução CGSN nº 198/2026), quem faturou em 2026 acima de R$ 97.200,00 e até R$ 110.000,00 precisa regularizar o período de 2026 como Simples Nacional (por causa do desenquadramento retroativo), mas pode solicitar novo enquadramento no MEI entre 4 e 29 de janeiro de 2027 pelo Portal do Simples Nacional (vale para excesso de receita comunicado). Vamos conferir sua situação no Consulta Optantes para não perder o prazo.',
+      'Olá, [Nome]. Tudo bem? Quero cuidar com você de um prazo importante de janeiro: quem faturou entre R$ 97.200,01 e R$ 110 mil em 2026 pode solicitar o retorno ao MEI entre 4 e 29 de janeiro de 2027, após regularizar o período de 2026 no Simples Nacional (nos casos de excesso de receita comunicado). Vamos revisar sua situação juntos para não perder a janela?',
     deadline: 'Prazo: 4 a 29 de janeiro de 2027',
     warningTitle: 'Atenção à regularização de 2026 e ao motivo',
     warning:
@@ -193,19 +194,19 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['janeiro-2027', 'dividas'],
     categoryLabel: 'Janeiro 2027 · Dívidas',
     shortAnswer:
-      'Contribuições previdenciárias (INSS) do MEI vencidas até 13/10/2026 — incluindo principal, juros, multas e encargos — são canceladas automática e gratuitamente a partir de 01/01/2027, sem pedido e sem taxa (LC nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026). Abrange Dívida Ativa na PGFN (Regularize), débitos na Receita (e-CAC) e parcelamentos.',
+      'Contribuições previdenciárias (INSS) do MEI vencidas até 13/10/2026, incluindo juros, multas e encargos, são canceladas automática e gratuitamente a partir de 01/01/2027, sem pedido e sem taxa (LC nº 238/2026 e Portaria Conjunta RFB/PGFN nº 740/2026).',
     steps: [
-      'Oriente que o cancelamento é automático e gratuito — não existe taxa nem formulário, e é preciso alertar contra golpes por SMS ou e-mail.',
-      'Aguarde até 10/01/2027 para conferir o extrato: no portal Regularize (PGFN), o código da contribuição previdenciária é 1573; débitos fora da Dívida Ativa são conferidos no e-CAC / Portal de Serviços da Receita.',
+      'Oriente que o cancelamento é automático e gratuito: não existe taxa nem formulário, e é preciso alertar contra golpes por SMS ou e-mail.',
+      'Aguarde até 10/01/2027 para conferir o extrato: no portal Regularize (PGFN), o código da contribuição previdenciária é 1573; débitos fora da Dívida Ativa são conferidos no e-CAC ou Portal de Serviços da Receita.',
       'Verifique se há ICMS/ISS antigos ou vencimentos após 13/10/2026 (não entram no perdão) e lembre que valores já pagos não são restituídos.',
       'Para MEI ativo, acompanhe o pagamento em dia do DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027). Se houver ação judicial discutindo esses débitos, é preciso desistir formalmente dela.',
     ],
     clientMessage:
-      'Olá, [Nome]. Sobre o perdão de dívidas do MEI (LC nº 238/2026 e Portaria RFB/PGFN nº 740/2026): as contribuições previdenciárias (INSS) vencidas até 13/10/2026 serão canceladas automaticamente a partir de 01/01/2027, sem pedido e sem taxa (desconfie de qualquer mensagem cobrando taxa para liberar). Vamos aguardar até 10/01/2027 para conferir o extrato no Regularize (código 1573) e no e-CAC, porque ICMS/ISS antigos e vencimentos após 13/10/2026 não entram no perdão. Para manter o benefício, pague em dia o DAS de janeiro a junho de 2027 (20/02 a 20/07/2027) e, se houver ação judicial sobre esses débitos, é necessário desistir formalmente.',
+      'Olá, [Nome]. Sobre o perdão das dívidas do MEI, você não precisa pagar taxa nem fazer pedido: as contribuições de INSS vencidas até 13/10/2026 serão canceladas automaticamente a partir de 01/01/2027. A partir de 10/01/2027 vamos conferir seu extrato no Regularize (código 1573) e no e-CAC antes de confirmar o que zerou, porque ICMS, ISS e vencimentos mais recentes ficam fora. Para manter o benefício, é fundamental deixar o DAS de janeiro a junho de 2027 em dia.',
     deadline: 'Conferir extrato até 10/01/2027 · Manter DAS em dia de 20/02 a 20/07/2027',
     warningTitle: 'Aviso obrigatório antes de confirmar que zerou',
     warning:
-      'O perdão é das contribuições previdenciárias (INSS) vencidas até 13/10/2026; ICMS/ISS de guias antigas e competências vencidas depois dessa data não estão incluídos, e valores já pagos não são restituídos — confira o extrato (Regularize código 1573 / e-CAC) antes de afirmar que zerou.',
+      'O perdão é das contribuições previdenciárias (INSS) vencidas até 13/10/2026; ICMS/ISS de guias antigas e competências vencidas depois dessa data não estão incluídos, e valores já pagos não são restituídos. Confira o extrato (Regularize código 1573 / e-CAC) antes de afirmar que zerou.',
     keywords: [
       'perdão',
       'dívida',
@@ -242,11 +243,11 @@ export const GUIDE_CARDS: GuideCard[] = [
       'A partir de 01/01/2027, o MEI pode contratar até 2 empregados simultaneamente (antes era 1), conforme a LC nº 238/2026 e a Resolução CGSN nº 198/2026. Cada um deve receber exclusivamente 1 salário mínimo (federal ou estadual) ou o piso da categoria.',
     steps: [
       'Confirme que a regra de até 2 empregados entra em vigor em 01/01/2027.',
-      'Garanta a regra salarial: exclusivamente 1 salário mínimo (federal ou estadual) ou o piso da categoria em convenção coletiva — comissões ou abonos fora do fixo podem desenquadrar o MEI.',
+      'Garanta a regra salarial: exclusivamente 1 salário mínimo (federal ou estadual) ou o piso da categoria em convenção coletiva. Comissões ou abonos fora do fixo podem desenquadrar o MEI.',
       'Mantenha os recolhimentos mensais no eSocial/DAE (3% de INSS patronal + 8% de FGTS, além de 13º e férias) e registre a informação de empregados na DASN-SIMEI anual.',
     ],
     clientMessage:
-      'Olá, [Nome]. A partir de 01/01/2027 o MEI passa a poder ter até 2 empregados ao mesmo tempo (antes o limite era 1). Cada um precisa receber exclusivamente 1 salário mínimo (federal ou estadual) ou o piso da categoria — valores variáveis como comissões ou gratificações por fora podem desenquadrar o MEI. Se quiser planejar a contratação, me avise para fazermos tudo certinho no eSocial.',
+      'Olá, [Nome]. A partir de 2027 o MEI passa a poder ter até 2 empregados registrados ao mesmo tempo, respeitando o salário mínimo ou o piso da categoria para cada um. Se você estiver pensando em ampliar a equipe neste ano, me avise antes para organizarmos tudo com calma no eSocial.',
     deadline: 'Vigência: a partir de 01/01/2027',
     warningTitle: 'Cuidado com remuneração variável',
     warning:
@@ -281,11 +282,11 @@ export const GUIDE_CARDS: GuideCard[] = [
     steps: [
       'Identifique a atividade do cliente (comércio/indústria, serviços, ambos ou caminhoneiro).',
       'Explique que o INSS de 2027 é R$ 87,15 (5% de R$ 1.743,00) e para MEI caminhoneiro é R$ 209,16 (12%).',
-      'Apresente os dois cenários possíveis para o MEI geral (sem CBS/IBS e com CBS/IBS fixo de R$ 1,00/mês — cerca de R$ 0,994 CBS + R$ 0,006 IBS).',
+      'Apresente os dois cenários possíveis para o MEI geral (sem CBS/IBS e com CBS/IBS fixo de R$ 1,00/mês, cerca de R$ 0,994 CBS + R$ 0,006 IBS).',
       'Antes de passar o valor fechado ao cliente, confirme e emita a guia diretamente no PGMEI.',
     ],
     clientMessage:
-      'Olá, [Nome]. Em 2027, com o salário mínimo em R$ 1.743,00 (Decreto nº 13.219/2026), o INSS do MEI ficou em R$ 87,15 (ou R$ 209,16 para MEI caminhoneiro). Como a cobrança do valor fixo de R$ 1,00 de CBS/IBS foi adiada para 01/03/2027 e ainda é preciso confirmar se entra em janeiro e fevereiro, há dois cenários: sem CBS/IBS ([R$ 88,15 / R$ 92,15 / R$ 93,15]) ou com CBS/IBS ([R$ 89,15 / R$ 93,15 / R$ 94,15]). Vou confirmar o valor exato direto no PGMEI antes de te enviar a guia.',
+      'Olá, [Nome]. Com o novo salário mínimo de 2027 (R$ 1.743,00), o DAS do MEI terá ajuste a partir da competência de janeiro, que vence em 20/02. Como ainda há definição sobre a entrada do valor fixo de R$ 1,00 de CBS/IBS em janeiro e fevereiro (a cobrança foi adiada para 01/03/2027), estou confirmando cada guia direto no PGMEI antes de enviar, para você pagar o valor certinho.',
     deadline: '1º DAS com salário mínimo novo: competência janeiro/2027, vencimento 20/02/2027',
     warningTitle: 'Confirmação obrigatória no PGMEI',
     warning:
@@ -338,7 +339,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Para quem tem perdão de dívidas previdenciárias, reforce manter em dia o DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027).',
     ],
     clientMessage:
-      'Olá, [Nome]. Só para alinhar os vencimentos: o DAS vence todo dia 20 do mês seguinte, mesmo sem faturamento. O DAS que vence em 20/01/2027 ainda é referente a dezembro/2026, com o valor antigo. O primeiro com salário mínimo novo é o de janeiro/2027, que vence em 20/02/2027.',
+      'Olá, [Nome]. Só para te deixar tranquilo sobre os vencimentos: o DAS vence todo dia 20 do mês seguinte, mesmo nos meses sem faturamento. O boleto de 20/01/2027 ainda é referente a dezembro/2026, com valor antigo. O reajuste do salário mínimo só entra na guia que vence em 20/02/2027.',
     deadline: 'Todo dia 20 do mês seguinte · 20/01/2027 (dez/26) · 20/02/2027 (jan/27)',
     keywords: [
       'vencimento',
@@ -370,7 +371,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Oriente a não deixar para a última semana: o atraso gera multa (MAED: 2% ao mês sobre os tributos declarados, mínimo de R$ 50,00) e pode travar benefícios.',
     ],
     clientMessage:
-      'Olá, [Nome]. A declaração anual do MEI (DASN-SIMEI) referente a 2026 tem prazo até 31/05/2027 e precisa ser enviada mesmo se você não teve faturamento. Atrasar gera multa (mínimo de R$ 50,00) e pode travar benefícios, então vamos fechar os números com antecedência e não deixar para a última semana.',
+      'Olá, [Nome]. A declaração anual do MEI (DASN-SIMEI) referente a 2026 precisa ser entregue até 31/05/2027, mesmo que não tenha havido faturamento. Quando enviamos com antecedência, evitamos multa e qualquer dor de cabeça com benefícios. Quando puder, me encaminha seu resumo de 2026 para adiantarmos.',
     deadline: 'Prazo final: 31/05/2027',
     warningTitle: 'Não deixar para a última semana',
     warning:
@@ -399,14 +400,14 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['desenquadramento'],
     categoryLabel: 'Desenquadramento',
     shortAnswer:
-      'Em regra geral, quando o faturamento passa do teto em até 20%, o MEI é desenquadrado a partir de janeiro do ano seguinte e passa a recolher como Simples Nacional. Exceção de transição: quem estourou até 20% em 2026 (até R$ 97.200) permanece/retorna ao SIMEI em 01/01/2027 (Res. CGSN nº 198/2026), recolhendo apenas o imposto do excedente.',
+      'Em regra geral, quando o faturamento passa do teto em até 20%, o MEI é desenquadrado a partir de janeiro do ano seguinte e passa a recolher como Simples Nacional. Exceção de transição: quem estourou até 20% em 2026 (até R$ 97.200) permanece ou retorna ao SIMEI em 01/01/2027 (Res. CGSN nº 198/2026), recolhendo apenas o imposto do excedente.',
     steps: [
       'Confirme o ano e o teto aplicável (MEI geral: R$ 81 mil em 2026 / R$ 110 mil em 2027; caminhoneiro: R$ 251.600).',
       'Rode os números na calculadora de desenquadramento para confirmar que o excesso está na faixa de até 20%.',
-      'Para o ano de 2026, aplique a regra de transição da Resolução CGSN nº 198/2026 (permanência/retorno em 2027 + imposto do excedente). Para excessos futuros (2027 em diante), avise o cliente agora para planejar a transição ao Simples Nacional.',
+      'Para o ano de 2026, aplique a regra de transição da Resolução CGSN nº 198/2026 (permanência ou retorno em 2027 + imposto do excedente). Para excessos futuros (2027 em diante), avise o cliente agora para planejar a transição ao Simples Nacional.',
     ],
     clientMessage:
-      'Olá, [Nome]. Em regra geral, quando o faturamento do MEI ultrapassa o teto em até 20%, o desenquadramento ocorre a partir de janeiro do ano seguinte e a empresa passa a recolher pelo Simples Nacional. (Para quem estourou até 20% em 2026 — até R$ 97.200 — vale a transição da Resolução CGSN nº 198/2026, permanecendo/retornando ao SIMEI em 01/01/2027 com recolhimento apenas sobre o excedente.) Vamos conferir sua faixa na calculadora.',
+      'Olá, [Nome]. Quando o faturamento ultrapassa o teto do MEI em até 20%, a regra geral prevê a passagem para o Simples Nacional a partir de janeiro do ano seguinte. (Para 2026, há uma exceção de transição para quem ficou até R$ 97.200.) Vamos olhar seus números juntos com calma para planejar o melhor passo sem correria.',
     actionLink: {
       label: 'Conferir a faixa na calculadora',
       targetCategory: 'calculadoras',
@@ -438,7 +439,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Oriente comunicação obrigatória e planejamento imediato. (Para 2026, quem ficou entre R$ 97.200,01 e R$ 110 mil ainda regulariza 2026 como ME, mas pode pedir novo enquadramento em jan/2027.)',
     ],
     clientMessage:
-      'Olá, [Nome]. Atenção: se o faturamento passar de 20% acima do teto do MEI, o desenquadramento é retroativo a janeiro do ano do excesso (ou à abertura do CNPJ, se começou naquele ano), exigindo recolhimento das diferenças como Simples Nacional. Precisamos fazer a comunicação obrigatória e planejar a migração imediatamente.',
+      'Olá, [Nome]. Preciso conversar com você com atenção sobre seu faturamento: quando passa de 20% acima do teto do MEI, o desenquadramento é retroativo e exige o acerto das diferenças pelo Simples Nacional. Não precisa se desesperar, mas quanto antes alinharmos a comunicação e o planejamento, mais tranquilo fica esse processo.',
     warningTitle: 'Risco de desenquadramento retroativo',
     warning:
       'Comunicação obrigatória e recolhimento das diferenças como Simples Nacional desde janeiro do ano do excesso (ou abertura). Planejamento imediato.',
@@ -465,14 +466,14 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['desenquadramento'],
     categoryLabel: 'Desenquadramento',
     shortAnswer:
-      'Quem abre o MEI no decorrer do ano tem teto proporcional aos meses de atividade — e fração de mês conta como mês inteiro, tanto em 2026 quanto em 2027.',
+      'Quem abre o MEI no decorrer do ano tem teto proporcional aos meses de atividade, e fração de mês conta como mês inteiro, tanto em 2026 quanto em 2027.',
     steps: [
       'Identifique o mês de abertura do CNPJ (fração de mês conta como mês inteiro; ex.: abertura em julho = 6 meses de atividade).',
-      'Aplique a proporção: (teto anual ÷ 12) × meses de atividade.',
+      'Aplique a proporção: (teto anual / 12) x meses de atividade.',
       'Use a calculadora de desenquadramento para obter automaticamente o teto aplicável e a faixa de 20% (disponível para MEI geral e caminhoneiro).',
     ],
     clientMessage:
-      'Olá, [Nome]. Como seu MEI foi aberto durante o ano, o limite anual de faturamento é proporcional aos meses de atividade (e fração de mês conta como mês inteiro). Isso vale tanto em 2026 (base R$ 81 mil no MEI geral) quanto em 2027 (base R$ 110 mil no MEI geral, média de R$ 9.166,67 por mês).',
+      'Olá, [Nome]. Como seu MEI foi aberto no meio do ano, o limite de faturamento desse primeiro ano é proporcional aos meses de atividade, contando fração de mês como mês inteiro. Me confirma o mês de abertura que eu já deixo seu teto exato acompanhado por aqui.',
     actionLink: {
       label: 'Calcular teto proporcional',
       targetCategory: 'calculadoras',
@@ -506,7 +507,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Lembre que o MEI não destaca IBS/CBS na nota.',
     ],
     clientMessage:
-      'Olá, [Nome]. Sempre que você vender ou prestar serviço para outra empresa (pessoa jurídica), a emissão de nota fiscal continua obrigatória. Além disso, o MEI não destaca IBS/CBS na nota.',
+      'Olá, [Nome]. Só reforçando: sempre que você vender ou prestar serviço para outra empresa (CNPJ), a nota fiscal continua obrigatória. Se ficar qualquer dúvida na hora de emitir, pode me chamar antes que eu te auxilio.',
     keywords: [
       'nota fiscal',
       'nf',
@@ -528,12 +529,12 @@ export const GUIDE_CARDS: GuideCard[] = [
     shortAnswer:
       'A partir de 01/01/2027, o MEI pode utilizar a DASN-SIMEI como documento fiscal eletrônico para vendas e serviços destinados a pessoa física (consumidor final), conforme o Decreto nº 13.140/2026 e a Resolução CGSN nº 195/2026 (art. 106-C). Não é dispensa geral de nota.',
     steps: [
-      'Confirme que o comprador/tomador é pessoa física (não inscrita no CNPJ).',
+      'Confirme que o comprador ou tomador é pessoa física (não inscrita no CNPJ).',
       'Explique que, nessas operações com consumidor final PF, a DASN-SIMEI pode servir como documento fiscal eletrônico a partir de 01/01/2027 (emitir nota avulsa continua opcional se o cliente pedir ou preferir).',
       'Deixe claro que não é dispensa geral de nota: para cliente pessoa jurídica (CNPJ), a nota fiscal continua obrigatória.',
     ],
     clientMessage:
-      'Olá, [Nome]. A partir de 01/01/2027, para vendas ou serviços a pessoa física (consumidor final), a própria DASN-SIMEI pode servir como documento fiscal eletrônico (Decreto nº 13.140/2026 e Resolução CGSN nº 195/2026). Importante: isso não é uma dispensa geral — para cliente pessoa jurídica (CNPJ), a nota fiscal continua obrigatória.',
+      'Olá, [Nome]. A partir de 2027, para vendas ou serviços feitos para pessoa física (consumidor final), a própria DASN-SIMEI pode valer como documento fiscal eletrônico dentro das regras previstas. Lembrando apenas que não é uma dispensa geral: para empresas (CNPJ), a nota fiscal segue obrigatória.',
     deadline: 'Vigência da regra: a partir de 01/01/2027',
     warningTitle: 'Não é dispensa geral de nota',
     warning:
@@ -563,11 +564,11 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Nanoempreendedor é pessoa física com receita até metade do teto do MEI (R$ 55 mil em 2027), dispensado de CNPJ e de documento fiscal eletrônico relativo a IBS/CBS nas condições do Decreto nº 13.140, de 21/10/2026. É uma categoria distinta do MEI.',
     steps: [
       'Compare a situação do cliente: o MEI tem CNPJ e teto de R$ 110 mil em 2027; o nanoempreendedor é pessoa física com teto de metade desse valor (R$ 55 mil em 2027).',
-      'Explique que são categorias distintas — não confunda as dispensas do nanoempreendedor com as obrigações de quem tem CNPJ como MEI.',
+      'Explique que são categorias distintas: não confunda as dispensas do nanoempreendedor com as obrigações de quem tem CNPJ como MEI.',
       'Observe que regras de eficácia do IBS para o nanoempreendedor seguem cronograma específico (previsão de 2029 / manifestação do CGIBS).',
     ],
     clientMessage:
-      'Olá, [Nome]. Existe diferença entre MEI e nanoempreendedor: o nanoempreendedor é pessoa física com receita até metade do teto do MEI (R$ 55 mil em 2027), dispensado de CNPJ e de nota eletrônica nas condições do Decreto nº 13.140/2026. Já o MEI tem CNPJ, teto de R$ 110 mil em 2027 e regras próprias — por isso não podemos misturar uma categoria com a outra.',
+      'Olá, [Nome]. Sobre a dúvida entre MEI e nanoempreendedor: são categorias diferentes. O nanoempreendedor é pessoa física com receita até metade do teto do MEI (R$ 55 mil em 2027) e sem CNPJ; já quem é MEI tem CNPJ, teto de R$ 110 mil e obrigações próprias. Se quiser entender qual faz mais sentido para o seu momento, podemos conversar.',
     extraType: 'nano-comparison',
     keywords: [
       'nanoempreendedor',
@@ -597,7 +598,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Consulte o cartão do DAS para ver os dois cenários e confirme sempre no PGMEI antes de informar o total de janeiro e fevereiro de 2027.',
     ],
     clientMessage:
-      'Olá, [Nome]. Fique tranquilo sobre as notícias da Reforma Tributária: o MEI não paga percentual sobre cada venda (como 10,4%). Para o MEI, CBS/IBS é um valor fixo de R$ 1,00 por mês dentro do próprio DAS. Como o início da cobrança foi adiado para 01/03/2027, confirmo sempre direto no PGMEI antes de te mandar a guia de janeiro e fevereiro.',
+      'Olá, [Nome]. Pode ficar tranquilo em relação às notícias da Reforma Tributária: aqueles percentuais altos sobre as vendas (como 10,4%) não valem para o MEI. No seu caso, CBS/IBS entra como um valor fixo de R$ 1,00 por mês dentro do próprio DAS, e eu confirmo a guia no PGMEI para você todo mês.',
     warningTitle: 'Confirmação para janeiro e fevereiro de 2027',
     warning:
       'Por decisão do STF, a cobrança efetiva de CBS/IBS foi adiada para 01/03/2027 e ainda não está confirmado se o R$ 1,00 entra nas guias de janeiro e fevereiro. Confirmar no PGMEI antes de passar o valor ao cliente.',
@@ -637,7 +638,7 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Confirme que na emissão de notas fiscais o MEI não destaca IBS/CBS.',
     ],
     clientMessage:
-      'Olá, [Nome]. Pelo cronograma atualizado da Reforma Tributária, janeiro e fevereiro de 2027 seguem as regras de 2026, e a cobrança de CBS/IBS começa em 01/03/2027. Na emissão das suas notas fiscais, o MEI não destaca IBS/CBS.',
+      'Olá, [Nome]. Só para alinhar o cronograma de 2027: janeiro e fevereiro seguem a regra de 2026, e a cobrança de CBS/IBS começa em 01/03/2027. Na hora de emitir suas notas, o MEI não destaca esses tributos. Qualquer atualização importante eu te aviso por aqui.',
     deadline: 'Início da cobrança de CBS/IBS: 01/03/2027',
     keywords: [
       'cronograma',
@@ -661,66 +662,69 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
     id: 'script-cobrar-das',
     number: 1,
     title: 'Cobrar DAS do mês',
-    summary: 'Lembrete de vencimento no dia 20 com alerta de confirmação no PGMEI em jan/fev de 2027.',
+    summary: 'Lembrete acolhedor e objetivo do vencimento no dia 20, confirmando no PGMEI em jan/fev de 2027.',
     message:
-      'Olá, [Nome]! Tudo bem? Lembrete rápido: o DAS do seu MEI referente a [Mês/Ano] vence dia 20/[Mês]/[Ano]. Em janeiro e fevereiro de 2027 confirmo o valor exato direto no PGMEI antes de te encaminhar a guia (por causa do salário mínimo de R$ 1.743,00 e do adiamento de R$ 1,00 de CBS/IBS para março). Segue a guia em anexo/link: [Link ou anexo]. Qualquer dúvida, me chama.',
+      'Olá, [Nome]! Tudo bem por aí?\n\nPassando com carinho só para te lembrar que o DAS do seu MEI referente a [Mês/Ano] vence dia 20/[Mês]/[Ano]. Em janeiro e fevereiro de 2027 eu sempre confirmo o valor certinho direto no PGMEI antes de te enviar, para você não ter nenhuma surpresa.\n\nSegue a guia: [Link ou anexo].\nQualquer dúvida ou se precisar de apoio neste mês, é só me responder por aqui.',
     keywords: ['das', 'cobrar', 'vencimento', 'dia 20', 'pgmei', 'guia', 'boleto'],
   },
   {
     id: 'script-pedir-documentos',
     number: 2,
     title: 'Pedir documentos do mês',
-    summary: 'Solicitação objetiva de notas emitidas, comprovantes e faturamento mensal.',
+    summary: 'Pedido gentil e direto das notas, comprovantes e faturamento do mês.',
     message:
-      'Olá, [Nome]! Para fecharmos o controle do seu MEI referente a [Mês/Ano], pode me enviar até dia [Dia] os itens abaixo?\n\n1. Notas fiscais emitidas no mês\n2. Comprovantes de recebimentos e pagamentos\n3. Valor total faturado no mês (comércio/indústria e serviços separados, se houver)\n\nAssim mantenho seu faturamento controlado em relação ao teto de 2027. Obrigado!',
+      'Olá, [Nome]! Espero que sua semana esteja correndo bem.\n\nQuando você conseguir um tempinho, pode me enviar até o dia [Dia] as notas emitidas, os comprovantes e o total faturado em [Mês/Ano]? Com isso eu deixo seu acompanhamento em dia e cuido para que você fique sempre seguro em relação ao limite do MEI em 2027.\n\nObrigado pela parceria de sempre!',
     keywords: ['documentos', 'notas', 'comprovantes', 'faturamento', 'fechamento', 'mensal'],
   },
   {
     id: 'script-risco-desenquadramento',
     number: 3,
     title: 'Avisar risco de desenquadramento',
-    summary: 'Alerta preventivo quando a projeção ultrapassa o teto de R$ 110 mil em 2027.',
+    summary: 'Conversa preventiva e tranquila quando a projeção passa do teto de R$ 110 mil em 2027.',
     message:
-      'Olá, [Nome]! Fiz a projeção do seu faturamento com base nos números até [Mês]: acumulado de [Valor acumulado] e projeção anual de [Valor projetado], acima do teto do MEI geral de R$ 110.000 em 2027. Precisamos conversar para avaliar o melhor caminho e evitar surpresas na migração para o Simples Nacional. Qual o melhor horário para falarmos hoje ou em [Data]?',
+      'Olá, [Nome], tudo bem? Queria primeiro te parabenizar pelo movimento do seu negócio!\n\nAcompanhando seus números até [Mês], vi que a projeção anual está acima do teto do MEI de R$ 110 mil em 2027. Não precisa se preocupar: quando olhamos isso com antecedência, conseguimos planejar o próximo passo com calma e evitar qualquer surpresa.\n\nPodemos conversar rapidamente nesta semana? Qual dia e horário ficam melhores para você?',
     keywords: ['desenquadramento', 'teto', '110 mil', 'risco', 'projeção', 'simples nacional'],
   },
   {
     id: 'script-janela-reenquadramento',
     number: 4,
     title: 'Avisar janela de reenquadramento',
-    summary: 'Prazo de 4 a 29/01/2027 e regularização de 2026 para quem ficou entre R$ 97,2 mil e R$ 110 mil.',
+    summary: 'Aviso cuidadoso sobre a janela de 4 a 29/01/2027 para quem faturou até R$ 110 mil em 2026.',
     message:
-      'Olá, [Nome]! Entre 4 e 29 de janeiro de 2027 abre a janela para solicitar novo enquadramento no MEI pelo Portal do Simples Nacional (Res. CGSN nº 198/2026), para quem faturou entre R$ 97.200,01 e R$ 110 mil em 2026 por excesso de receita comunicado. Esse caso exige regularizar o período de 2026 como Simples Nacional antes de retornar. Vamos conferir sua situação no Consulta Optantes até [Data]?',
+      'Olá, [Nome], tudo bem? Estou passando porque janeiro traz uma oportunidade importante para quem ultrapassou o limite antigo em 2026.\n\nEntre 4 e 29 de janeiro de 2027 abre o prazo para pedir o reenquadramento no MEI, para casos elegíveis de quem faturou até R$ 110 mil no ano passado. Prefiro olhar sua situação com cuidado antes para te orientar direitinho e não perdermos o prazo.\n\nVocê consegue confirmar até [Data] se podemos revisar isso juntos?',
     keywords: ['reenquadramento', 'janela', '4 a 29', 'janeiro', '2027', '110 mil', 'cgsn 198', 'consulta optantes'],
   },
   {
     id: 'script-perdao-dividas',
     number: 5,
     title: 'Avisar perdão de dívidas',
-    summary: 'Consulta no Regularize/e-CAC a partir de 10/01/2027, manutenção do benefício e alerta de golpe.',
+    summary: 'Orientação acolhedora sobre consulta no Regularize a partir de 10/01/2027 e cuidado com golpes.',
     message:
-      'Olá, [Nome]! Sobre o perdão de dívidas do MEI (LC nº 238/2026 e Portaria RFB/PGFN nº 740/2026): as contribuições de INSS vencidas até 13/10/2026 serão canceladas automaticamente em 01/01/2027, sem pedido e sem taxa (cuidado com golpes cobrando taxa). A partir de 10/01/2027 vamos conferir no Regularize (código 1573) e no e-CAC — lembrando que ICMS/ISS antigos e vencimentos após 13/10/2026 não entram. Para manter o benefício, pague em dia o DAS de janeiro a junho de 2027 (20/02 a 20/07/2027).',
+      'Olá, [Nome], tudo bem? Queria te passar uma orientação tranquila sobre o perdão de dívidas previdenciárias do MEI.\n\nEsse cancelamento acontece de forma automática e gratuita, então desconfie de qualquer mensagem cobrando taxa para liberar. A partir de 10/01/2027 vamos conferir juntos seu extrato no Regularize para ver exatamente o que saiu e o que eventualmente permaneceu em aberto.\n\nPara garantir que você não perca o benefício, o cuidado principal é manter o DAS de janeiro a junho de 2027 em dia. Seguimos juntos acompanhando!',
     keywords: ['perdão', 'dívidas', 'regularize', 'ecac', '10/01', '1573', 'pgfn', 'golpe', 'previdenciária'],
   },
   {
     id: 'script-reajuste-honorario',
     number: 6,
     title: 'Reajustar honorário em 2027',
-    summary: 'Comunicação clara do novo valor mensal considerando o cenário de 2027.',
+    summary: 'Comunicação respeitosa e transparente do novo valor mensal para 2027.',
     message:
-      'Olá, [Nome]! Tudo bem? Com as mudanças de 2027 (novo teto do MEI, Reforma Tributária, regras de nota fiscal, limite de até 2 empregados e acompanhamento de prazos como reenquadramento e perdão de dívidas), atualizamos nossa tabela de atendimento. A partir de [Mês/2027], o valor mensal passa para [Novo valor], com vencimento todo dia [Dia]. Fico à disposição para conversarmos.',
+      'Olá, [Nome], tudo bem? Obrigado por seguir confiando no meu trabalho ao longo do último ano!\n\nCom a chegada de 2027 e as novas regras que passaram a exigir ainda mais acompanhamento do MEI, atualizamos nossos honorários para continuar cuidando da sua empresa com a mesma atenção e segurança. A partir de [Mês/2027], o valor mensal passa para [Novo valor], com vencimento todo dia [Dia].\n\nSe quiser conversar ou tirar qualquer dúvida, estou por aqui à sua disposição.',
     keywords: ['honorário', 'reajuste', 'mensalidade', '2027', 'preço', 'valor'],
   },
   {
     id: 'script-boas-vindas',
     number: 7,
     title: 'Boas-vindas a cliente MEI novo',
-    summary: 'Resumo inicial com o que enviar todo mês e os prazos fixos do MEI.',
+    summary: 'Recepção calorosa explicando de forma simples o que enviar todo mês e os prazos fixos.',
     message:
-      'Olá, [Nome]! Seja bem-vindo(a)! A partir de agora cuido do acompanhamento do seu MEI. Para facilitar nossa rotina:\n\n- O que enviar todo mês até dia [Dia]: notas emitidas, comprovantes e faturamento total do mês.\n- Prazos fixos: DAS todo dia 20 do mês seguinte (mesmo sem faturamento) e declaração anual DASN-SIMEI até 31/05/2027.\n- Nota fiscal: obrigatória para clientes pessoa jurídica (CNPJ).\n\nSempre que tiver dúvida antes de emitir nota ou faturar um valor maior, me avise por aqui.',
+      'Olá, [Nome]! Seja muito bem-vindo(a)! É um prazer cuidar do acompanhamento do seu MEI a partir de agora.\n\nPara deixar sua rotina bem leve, basta me enviar até o dia [Dia] de cada mês o resumo do que você vendeu ou recebeu. No mais, eu te lembro sempre dos prazos fixos, como o DAS todo dia 20 e a declaração anual até 31/05/2027.\n\nFique à vontade para me chamar sempre que surgir alguma dúvida antes de fechar um negócio ou emitir uma nota. Vamos juntos!',
     keywords: ['boas-vindas', 'novo cliente', 'onboarding', 'prazos fixos', 'rotina'],
   },
 ];
+
+const ROUTINE_TEXT =
+  'DAS dia 20 · relatório mensal de receitas · controle de faturamento acumulado contra o teto';
 
 export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
   {
@@ -786,6 +790,24 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
           'Após o adiamento homologado pelo STF, começa a cobrança de CBS/IBS (valor fixo de R$ 1,00/mês no DAS do MEI). Janeiro e fevereiro seguem a regra de 2026.',
         relatedCardId: 'reforma-cronograma-2027',
       },
+      {
+        id: 'cal-mar-rotina',
+        dateLabel: 'Rotina do mês',
+        title: 'Acompanhamento mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-abr',
+    monthLabel: 'Abril 2027',
+    entries: [
+      {
+        id: 'cal-abr-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
     ],
   },
   {
@@ -800,19 +822,103 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
           'Entrega da declaração anual do faturamento de 2026 e de empregados, mesmo sem faturamento (multa mínima de R$ 50,00 por atraso). Não deixar para a última semana.',
         relatedCardId: 'dasn-simei',
       },
+      {
+        id: 'cal-mai-rotina',
+        dateLabel: 'Rotina do mês',
+        title: 'Acompanhamento mensal',
+        description: ROUTINE_TEXT,
+      },
     ],
   },
   {
-    id: 'cal-recorrente',
-    monthLabel: 'Todo mês',
+    id: 'cal-jun',
+    monthLabel: 'Junho 2027',
     entries: [
       {
-        id: 'cal-mensal',
-        dateLabel: 'Rotina mensal',
-        title: 'Fechamento contínuo do MEI',
+        id: 'cal-jun-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-jul',
+    monthLabel: 'Julho 2027',
+    entries: [
+      {
+        id: 'cal-20-07',
+        dateLabel: '20/07/2027',
+        title: 'Último DAS da sequência do perdão (jan a jun/2027)',
         description:
-          'DAS todo dia 20 do mês seguinte (mesmo sem faturamento), relatório mensal de receitas e controle do faturamento acumulado contra o teto.',
-        relatedCardId: 'vencimento-das',
+          'Competência junho/2027. Encerra a sequência de seis guias em dia exigida para manter o perdão das dívidas previdenciárias antigas.',
+        relatedCardId: 'perdao-dividas-previdenciarias',
+      },
+      {
+        id: 'cal-jul-rotina',
+        dateLabel: 'Rotina do mês',
+        title: 'Acompanhamento mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-ago',
+    monthLabel: 'Agosto 2027',
+    entries: [
+      {
+        id: 'cal-ago-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-set',
+    monthLabel: 'Setembro 2027',
+    entries: [
+      {
+        id: 'cal-set-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-out',
+    monthLabel: 'Outubro 2027',
+    entries: [
+      {
+        id: 'cal-out-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-nov',
+    monthLabel: 'Novembro 2027',
+    entries: [
+      {
+        id: 'cal-nov-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
+      },
+    ],
+  },
+  {
+    id: 'cal-dez',
+    monthLabel: 'Dezembro 2027',
+    entries: [
+      {
+        id: 'cal-dez-rotina',
+        dateLabel: 'Todo mês',
+        title: 'Rotina mensal',
+        description: ROUTINE_TEXT,
       },
     ],
   },
