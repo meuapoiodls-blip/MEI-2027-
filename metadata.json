@@ -1,0 +1,6 @@
+{
+  "name": "MEI 2027 Sem Travar — guia rápido do contador",
+  "description": "Guia online de consulta rápida para contadores que atendem clientes MEI: regras de 2027, DAS, desenquadramento, dívidas, nota fiscal, Reforma Tributária, calculadoras, scripts de WhatsApp e calendário.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
