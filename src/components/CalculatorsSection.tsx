@@ -11,6 +11,22 @@ import {
 } from '../utils/formatters';
 import { CurrencyInput } from './CurrencyInput';
 
+const brlWholeFormatter = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
+function formatBRLCompact(value: number): string {
+  if (!Number.isFinite(value)) return 'R$ 0';
+  const roundedCents = Math.round(value * 100) / 100;
+  if (Math.abs(roundedCents - Math.round(roundedCents)) < 0.005) {
+    return brlWholeFormatter.format(Math.round(roundedCents));
+  }
+  return formatBRL(roundedCents);
+}
+
 function getFaixaStyles(faixa: FaixaStatus) {
   if (faixa === 'verde') {
     return {
@@ -90,12 +106,87 @@ export function CalculatorsSection() {
       : 'bg-amber-500'
     : 'bg-[#1D63FF]';
 
+  const percentualProjecao =
+    resDesenq.tetoAplicavel > 0
+      ? (resDesenq.projecaoAnual / resDesenq.tetoAplicavel) * 100
+      : 0;
+  const projecaoAcimaDoTeto = resDesenq.projecaoAnual > resDesenq.tetoAplicavel + 1e-6;
+  const excessoProjetadoValor = Math.max(0, resDesenq.projecaoAnual - resDesenq.tetoAplicavel);
+  const excessoProjetadoPercent = Math.max(0, percentualProjecao - 100);
+  const folgaProjetadaPercent = Math.max(0, 100 - percentualProjecao);
+  const margem20Valor = Math.max(0, resDesenq.faixa20 - resDesenq.tetoAplicavel);
+  const margem20ConsumidaPercent =
+    margem20Valor > 0 ? (excessoProjetadoValor / margem20Valor) * 100 : 0;
+  const margem20RestanteValor = Math.max(0, margem20Valor - excessoProjetadoValor);
+
+  const excessoAtualValor = Math.max(0, faturamentoAcumulado - resDesenq.tetoAplicavel);
+  const excessoAtualPercent = Math.max(0, resDesenq.percentualUsado - 100);
+  const teto110kProporcional2026 = (110000 / 12) * resDesenq.mesesAtividadeAno;
+
+  const projScaleMax = Math.max(130, Math.ceil(percentualProjecao / 10) * 10);
+  const projMarkerPos = Math.min(100, Math.max(0, (percentualProjecao / projScaleMax) * 100));
+  const teto100Pos = Math.min(100, (100 / projScaleMax) * 100);
+  const faixa120Pos = Math.min(100, (120 / projScaleMax) * 100);
+
+  const regraExcedente = (() => {
+    if (ano === 2026 && tipoMei === 'geral') {
+      if (resDesenq.faixaProjecao === 'verde') {
+        return 'Em 2026 (teto de R$ 81.000, proporcional se abriu no ano), no ritmo atual não há excedente nem imposto extra a recolher.';
+      }
+      if (resDesenq.faixaProjecao === 'amarelo') {
+        return `Regra de transição 2026 (Res. CGSN nº 198/2026, art. 144-G): permanece ou retorna automaticamente ao SIMEI em 01/01/2027, mas recolhe os tributos sobre o valor excedente (base projetada: ${formatBRLCompact(excessoProjetadoValor)}), apurados na DASN-SIMEI de 2026.`;
+      }
+      if (resDesenq.projecaoAnual <= teto110kProporcional2026 + 1e-6) {
+        return `Acima de 20% do teto de 2026 (mas até ${formatBRLCompact(teto110kProporcional2026)}): desenquadramento retroativo de 2026 (regulariza como Simples Nacional), com janela para pedir novo enquadramento no SIMEI de 4 a 29/01/2027 (excesso comunicado).`;
+      }
+      return `Acima de ${formatBRLCompact(teto110kProporcional2026)} em 2026: desenquadramento retroativo com recolhimento das diferenças como Simples Nacional. Não pode retornar ao SIMEI em janeiro de 2027.`;
+    }
+    if (ano === 2027 && tipoMei === 'geral') {
+      if (resDesenq.faixaProjecao === 'verde') {
+        return 'Em 2027 (LC nº 238/2026), o teto subiu para R$ 110.000 (proporcional se abriu no ano). Valores entre R$ 81.000 e R$ 110.000 não geram excedente em 2027.';
+      }
+      if (resDesenq.faixaProjecao === 'amarelo') {
+        return `Excesso de até 20% em 2027: há recolhimento de tributo sobre o valor excedente (base projetada: ${formatBRLCompact(excessoProjetadoValor)}) e desenquadramento para o Simples Nacional a partir de janeiro de 2028.`;
+      }
+      return 'Acima de 20% do teto de 2027: risco de desenquadramento retroativo desde janeiro de 2027 (ou da abertura), com recolhimento das diferenças como Simples Nacional.';
+    }
+    if (resDesenq.faixaProjecao === 'verde') {
+      return `MEI caminhoneiro (art. 18-F mantido em R$ 251.600/ano): no ritmo atual de ${ano}, não há excedente nem imposto extra.`;
+    }
+    if (resDesenq.faixaProjecao === 'amarelo') {
+      return `MEI caminhoneiro em ${ano}: dentro da faixa de até 20%, recolhe tributo sobre o excedente (base projetada: ${formatBRLCompact(excessoProjetadoValor)}). ${ano === 2026 ? 'Pela Res. CGSN nº 198/2026, há regra de transição para 2027 cumpridos os demais requisitos.' : 'Desenquadramento a partir de janeiro do ano seguinte.'}`;
+    }
+    return `MEI caminhoneiro em ${ano}: acima de 20% do teto, risco de desenquadramento retroativo com recolhimento das diferenças como Simples Nacional.`;
+  })();
+
+  const mensagemAtualAjustada = (() => {
+    if (!resDesenq.jaPassouDoTeto) return '';
+    if (ano === 2026 && tipoMei === 'geral') {
+      if (resDesenq.faixaAtual === 'amarelo') {
+        return `O acumulado já passou do teto de 2026 em ${formatBRLCompact(excessoAtualValor)} (${formatPercent(excessoAtualPercent)}). Pela Res. CGSN nº 198/2026, permanece ou retorna ao SIMEI em 01/01/2027, mas recolhe os tributos sobre esse excedente na DASN-SIMEI de 2026.`;
+      }
+      if (faturamentoAcumulado <= teto110kProporcional2026 + 1e-6) {
+        return `O acumulado já ultrapassou 20% do teto de 2026 (${formatBRLCompact(excessoAtualValor)} acima do teto), ficando dentro de ${formatBRLCompact(teto110kProporcional2026)}. Desenquadramento retroativo de 2026 como Simples Nacional, com opção de retorno ao SIMEI de 4 a 29/01/2027.`;
+      }
+      return `O acumulado já ultrapassou ${formatBRLCompact(teto110kProporcional2026)} em 2026. Desenquadramento retroativo como Simples Nacional, sem direito a retorno ao SIMEI em janeiro de 2027.`;
+    }
+    return resDesenq.mensagemAtual;
+  })();
+
   function loadTestA() {
     setAno(2027);
     setTipoMei('geral');
     setMesInicio(1);
     setFaturamentoAcumulado(60000);
     setMesesDecorridos(6);
+  }
+
+  function loadTest2026() {
+    setAno(2026);
+    setTipoMei('geral');
+    setMesInicio(1);
+    setFaturamentoAcumulado(90000);
+    setMesesDecorridos(12);
   }
 
   function loadTestB() {
@@ -144,7 +235,14 @@ export function CalculatorsSection() {
               onClick={loadTestA}
               className="min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
             >
-              Exemplo R$ 60 mil / 6 meses
+              2027 · R$ 60 mil / 6 meses
+            </button>
+            <button
+              type="button"
+              onClick={loadTest2026}
+              className="min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors whitespace-nowrap cursor-pointer"
+            >
+              2026 · R$ 90 mil / 12 meses
             </button>
             <button
               type="button"
@@ -304,7 +402,7 @@ export function CalculatorsSection() {
                   {formatBRL(resDesenq.tetoAplicavel)}
                 </p>
                 <p className="mt-1 text-xs text-slate-600 tabular-nums">
-                  Limite de até 20%: {formatBRL(resDesenq.faixa20)}
+                  Faixa amarela (120%): {formatBRLCompact(resDesenq.faixa20)}
                 </p>
               </div>
 
@@ -319,11 +417,22 @@ export function CalculatorsSection() {
               </div>
             </div>
 
-            {/* Barra de percentual já usado */}
+            {/* Bloco 1: Faturamento acumulado já consumido (separado da projeção) */}
             <div className="rounded-xl border border-slate-200/80 bg-white p-4">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-sm font-medium text-slate-700">Percentual do teto já usado</span>
-                <span className="text-lg font-bold text-slate-900 tabular-nums">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-semibold text-slate-500">
+                    Faturamento acumulado (realizado até agora)
+                  </p>
+                  <p className="mt-0.5 text-sm font-medium text-slate-800 tabular-nums">
+                    Já consumido: {formatBRLCompact(faturamentoAcumulado)} ={' '}
+                    <span className="font-bold text-slate-900">
+                      {formatPercent(resDesenq.percentualUsado)}
+                    </span>{' '}
+                    do teto
+                  </p>
+                </div>
+                <span className="text-xl font-bold text-slate-900 tabular-nums shrink-0">
                   {formatPercent(resDesenq.percentualUsado)}
                 </span>
               </div>
@@ -332,21 +441,31 @@ export function CalculatorsSection() {
                 aria-valuenow={Math.round(resDesenq.percentualUsado)}
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-label="Percentual do teto já usado"
-                className="mt-2.5 h-3 w-full overflow-hidden rounded-full bg-slate-100"
+                aria-label="Percentual do teto já consumido pelo faturamento acumulado"
+                className="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-100"
               >
                 <div
-                  className={`h-full rounded-full transition-transform duration-200 origin-left ${usedBarClass}`}
+                  className={`h-full rounded-full transition-all duration-200 ${usedBarClass}`}
                   style={{ width: `${barWidth}%` }}
                 />
               </div>
               <div className="mt-2 flex items-center justify-between text-xs text-slate-500 tabular-nums">
                 <span>Acumulado: {formatBRL(faturamentoAcumulado)}</span>
-                <span>Teto: {formatBRL(resDesenq.tetoAplicavel)}</span>
+                <span>Teto (100%): {formatBRL(resDesenq.tetoAplicavel)}</span>
               </div>
+              <p className="mt-2 text-xs font-medium text-slate-600 tabular-nums">
+                {resDesenq.jaPassouDoTeto ? (
+                  <span className={resDesenq.faixaAtual === 'vermelho' ? 'text-rose-700' : 'text-amber-800'}>
+                    Excedente já acumulado: {formatBRLCompact(excessoAtualValor)} (
+                    {formatPercent(excessoAtualPercent)} acima do teto de {ano})
+                  </span>
+                ) : (
+                  'Sem excedente acumulado até o momento.'
+                )}
+              </p>
             </div>
 
-            {/* Alerta da projeção */}
+            {/* Bloco 2: Projeção anual e percentuais explícitos (separado do acumulado) */}
             <div
               role="status"
               aria-live="polite"
@@ -357,13 +476,104 @@ export function CalculatorsSection() {
                   className={`mt-0.5 h-5 w-5 shrink-0 ${faixaProjStyle.badgeText}`}
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className={`text-xs font-bold ${faixaProjStyle.badgeText}`}>
-                    Projeção: {resDesenq.tituloProjecao}
+                    Projeção anual: {resDesenq.tituloProjecao}
                   </p>
-                  <p className="mt-1 text-sm font-medium leading-relaxed">
-                    {resDesenq.mensagemProjecao}
-                  </p>
+
+                  <ul className="mt-2.5 space-y-1.5 rounded-lg bg-white/75 border border-black/5 px-3.5 py-2.5 text-sm tabular-nums">
+                    <li className="font-semibold text-slate-900">
+                      Projeção anual: {formatBRLCompact(resDesenq.projecaoAnual)} ={' '}
+                      {formatPercent(percentualProjecao)} do teto
+                    </li>
+                    <li className="text-slate-800">
+                      {projecaoAcimaDoTeto ? (
+                        <>
+                          <span className="font-semibold">Excesso projetado:</span>{' '}
+                          {formatPercent(excessoProjetadoPercent)} acima do teto (
+                          {formatBRLCompact(excessoProjetadoValor)})
+                        </>
+                      ) : (
+                        <>
+                          <span className="font-semibold">Folga projetada:</span>{' '}
+                          {formatPercent(folgaProjetadaPercent)} abaixo do teto
+                        </>
+                      )}
+                    </li>
+                    <li className="text-slate-800">
+                      <span className="font-semibold">Faixa amarela:</span> até 20% acima do teto
+                      (120% = {formatBRLCompact(resDesenq.faixa20)})
+                    </li>
+                    {projecaoAcimaDoTeto && (
+                      <li className="text-slate-800 border-t border-black/5 pt-1.5 mt-1.5">
+                        <span className="font-semibold">Margem de 20% consumida:</span>{' '}
+                        {formatPercent(margem20ConsumidaPercent)} (
+                        {formatBRLCompact(excessoProjetadoValor)} de{' '}
+                        {formatBRLCompact(margem20Valor)})
+                        {margem20RestanteValor > 0 && (
+                          <span className="text-slate-600">
+                            {' '}
+                            · restam {formatBRLCompact(margem20RestanteValor)} na faixa amarela
+                          </span>
+                        )}
+                      </li>
+                    )}
+                  </ul>
+
+                  {/* Escala visual da projeção vs. 100% (teto) e 120% (faixa amarela) */}
+                  <div className="mt-3">
+                    <div
+                      aria-hidden="true"
+                      className="relative h-2.5 w-full overflow-hidden rounded-full bg-white/80 border border-black/10"
+                    >
+                      <div
+                        className="absolute inset-y-0 left-0 bg-emerald-200/70"
+                        style={{ width: `${teto100Pos}%` }}
+                      />
+                      <div
+                        className="absolute inset-y-0 bg-amber-200/90"
+                        style={{ left: `${teto100Pos}%`, width: `${faixa120Pos - teto100Pos}%` }}
+                      />
+                      <div
+                        className="absolute inset-y-0 right-0 bg-rose-200/80"
+                        style={{ left: `${faixa120Pos}%` }}
+                      />
+                      <div
+                        className={`h-full rounded-full transition-all duration-200 ${faixaProjStyle.bar} relative`}
+                        style={{ width: `${projMarkerPos}%` }}
+                      />
+                      <span
+                        className="absolute inset-y-0 w-0.5 bg-slate-700/70"
+                        style={{ left: `${teto100Pos}%` }}
+                      />
+                      <span
+                        className="absolute inset-y-0 w-0.5 bg-amber-900/70"
+                        style={{ left: `${faixa120Pos}%` }}
+                      />
+                    </div>
+                    <div className="mt-1 relative h-4 text-[11px] font-medium text-slate-700 tabular-nums">
+                      <span className="absolute left-0">0%</span>
+                      <span
+                        className="absolute -translate-x-1/2 whitespace-nowrap"
+                        style={{ left: `${teto100Pos}%` }}
+                      >
+                        100%
+                      </span>
+                      <span
+                        className="absolute -translate-x-1/2 whitespace-nowrap"
+                        style={{ left: `${faixa120Pos}%` }}
+                      >
+                        120%
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-2.5 rounded-lg bg-white/65 border border-black/5 px-3 py-2 text-xs leading-relaxed text-slate-800">
+                    <p className="font-bold text-slate-900">
+                      Recolhimento do excedente ({ano})
+                    </p>
+                    <p className="mt-0.5">{regraExcedente}</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -384,7 +594,7 @@ export function CalculatorsSection() {
                       {resDesenq.tituloAtual}
                     </p>
                     <p className="mt-1 text-sm font-medium leading-relaxed">
-                      {resDesenq.mensagemAtual}
+                      {mensagemAtualAjustada}
                     </p>
                   </div>
                 </div>
