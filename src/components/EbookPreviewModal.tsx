@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookOpen, CheckCircle2, Download, Printer, X } from 'lucide-react';
-import { APP_SUBTITLE } from '../data/guideData';
+import {
+  APP_SUBTITLE,
+  GUIDE_CARDS,
+  MANUAL_DISCLAIMER,
+  WHATSAPP_SCRIPTS,
+} from '../data/guideData';
 import {
   buildEbookPdfDocument,
   downloadEbookPdf,
@@ -77,7 +82,10 @@ export function EbookPreviewModal({ isOpen, onClose }: EbookPreviewModalProps) {
           <div className="flex items-center gap-2.5 min-w-0">
             <BookOpen className="h-5 w-5 shrink-0 text-[#1D63FF]" aria-hidden="true" />
             <div className="min-w-0">
-              <h2 id="ebook-modal-title" className="text-base sm:text-lg font-bold text-slate-900 truncate">
+              <h2
+                id="ebook-modal-title"
+                className="text-base sm:text-lg font-bold text-slate-900 truncate"
+              >
                 E-book em PDF pronto para baixar
               </h2>
               {previewMeta && (
@@ -106,7 +114,10 @@ export function EbookPreviewModal({ isOpen, onClose }: EbookPreviewModalProps) {
               aria-live="polite"
               className="flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950"
             >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+              <CheckCircle2
+                className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               <div>
                 <p className="font-bold text-emerald-900">PDF gerado e baixado com sucesso</p>
                 <p className="text-xs text-emerald-800 mt-0.5">
@@ -119,20 +130,71 @@ export function EbookPreviewModal({ isOpen, onClose }: EbookPreviewModalProps) {
           )}
 
           {/* Prévia visual da Capa */}
-          <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200/80">
-            <div className="bg-[#1D63FF] px-6 sm:px-8 py-8 sm:py-10 text-white relative">
-              <div className="h-1 w-10 bg-white mb-4" aria-hidden="true" />
-              <p className="text-xs font-bold tracking-wide text-blue-100">
-                GUIA DIGITAL DO CONTADOR · EDIÇÃO 2027
-              </p>
-              <h3 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight">
-                MEI 2027 Sem Travar
-              </h3>
-              <p className="mt-2 text-sm sm:text-base text-blue-50 max-w-xl">{APP_SUBTITLE}</p>
-            </div>
-            <div className="bg-[#0E2F7A] px-6 sm:px-8 py-4 text-xs text-blue-100 flex flex-wrap items-center justify-between gap-2">
-              <span>Atualizado em dezembro de 2026</span>
-              <span>LC nº 238/2026 · Res. CGSN 195 e 198/2026 · Portaria 740/2026</span>
+          <div className="overflow-hidden rounded-2xl shadow-md border border-slate-200/80 flex">
+            <div className="w-2.5 bg-[#1D63FF] shrink-0" aria-hidden="true" />
+            <div className="flex-1">
+              <div className="bg-[#1D63FF] px-6 sm:px-8 py-7 sm:py-9 text-white relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="hidden sm:block absolute inset-y-0 right-0 w-36 border-l border-blue-300/30 bg-[#164ED4]"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(to right, rgba(147,197,253,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(147,197,253,0.22) 1px, transparent 1px)',
+                    backgroundSize: '20px 20px',
+                  }}
+                />
+                <div className="relative">
+                  <div className="h-1 w-10 bg-white mb-3.5" aria-hidden="true" />
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold tracking-wide text-blue-100">
+                    <span className="rounded border border-blue-200/60 px-2 py-0.5 text-[11px] text-white">
+                      EDIÇÃO 2027
+                    </span>
+                    <span>GUIA DIGITAL DO CONTADOR</span>
+                  </div>
+                  <h3 className="mt-4 text-3xl sm:text-4xl font-bold leading-none">
+                    MEI 2027
+                    <span className="block text-2xl sm:text-3xl mt-1.5 font-bold text-blue-50">
+                      Sem Travar
+                    </span>
+                  </h3>
+                  <div className="mt-4 h-0.5 w-16 bg-blue-200" aria-hidden="true" />
+                  <p className="mt-3 text-sm text-blue-50 max-w-md">{APP_SUBTITLE}</p>
+                </div>
+              </div>
+
+              {/* Faixa resumo de 3 colunas */}
+              <div className="grid grid-cols-3 divide-x divide-blue-700/70 bg-[#0E2F7A] px-4 sm:px-8 py-3.5 text-white">
+                <div className="pr-3">
+                  <p className="text-lg font-bold tabular-nums">{GUIDE_CARDS.length}</p>
+                  <p className="text-[10px] font-semibold text-blue-200 tracking-wide">
+                    CONSULTAS RÁPIDAS
+                  </p>
+                </div>
+                <div className="px-3">
+                  <p className="text-lg font-bold tabular-nums">{WHATSAPP_SCRIPTS.length}</p>
+                  <p className="text-[10px] font-semibold text-blue-200 tracking-wide">
+                    SCRIPTS PROFISSIONAIS
+                  </p>
+                </div>
+                <div className="pl-3">
+                  <p className="text-lg font-bold tabular-nums">12</p>
+                  <p className="text-[10px] font-semibold text-blue-200 tracking-wide">
+                    MESES DE CALENDÁRIO
+                  </p>
+                </div>
+              </div>
+
+              {/* Aviso legal na capa */}
+              <div className="bg-[#0B2154] px-6 sm:px-8 py-4 space-y-2.5 text-xs text-blue-100">
+                <p className="text-[11px] text-blue-200">
+                  LC nº 238/2026 · Res. CGSN 195 e 198/2026 · Portaria RFB/PGFN nº 740/2026 ·
+                  Decretos 13.140 e 13.219/2026
+                </p>
+                <div className="rounded-lg border border-blue-400/50 bg-[#123176] px-3.5 py-2.5">
+                  <p className="text-[10px] font-bold text-blue-200">AVISO IMPORTANTE</p>
+                  <p className="text-xs text-white mt-0.5">{MANUAL_DISCLAIMER}</p>
+                </div>
+              </div>
             </div>
           </div>
 

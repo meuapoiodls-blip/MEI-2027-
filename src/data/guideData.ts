@@ -9,8 +9,10 @@ import type {
 export const APP_TITLE = 'MEI 2027 Sem Travar';
 export const APP_TITLE_FULL = 'MEI 2027 Sem Travar: guia rápido do contador';
 export const APP_SUBTITLE = 'Responda seu cliente MEI sem travar. Atualizado para 2027.';
+export const MANUAL_DISCLAIMER =
+  'Este manual não substitui de nenhuma forma a análise individual por um contador.';
 export const FOOTER_DISCLAIMER =
-  'Guia de consulta rápida revisado em dezembro/2026 com base na LC nº 238/2026, Resoluções CGSN nº 195 e nº 198/2026, Portaria Conjunta RFB/PGFN nº 740/2026 e Decretos nº 13.140 e nº 13.219/2026. Confira valores e prazos nas fontes oficiais antes de orientar o cliente. Não substitui análise individual.';
+  'Guia de consulta rápida revisado em dezembro/2026 com base na LC nº 238/2026, Resoluções CGSN nº 195 e nº 198/2026, Portaria Conjunta RFB/PGFN nº 740/2026 e Decretos nº 13.140 e nº 13.219/2026. Confira valores e prazos nas fontes oficiais antes de orientar o cliente. Este manual não substitui de nenhuma forma a análise individual por um contador.';
 
 export const CATEGORIES: CategoryMeta[] = [
   { id: 'janeiro-2027', label: 'Janeiro 2027' },
@@ -231,6 +233,50 @@ export const GUIDE_CARDS: GuideCard[] = [
       'golpe',
       'ação judicial',
       'atrasado',
+    ],
+  },
+  {
+    id: 'parcelamentos-mei',
+    number: 17,
+    title: 'Parcelamentos do MEI (ativos e novos)',
+    categories: ['dividas'],
+    categoryLabel: 'Dívidas',
+    shortAnswer:
+      'Parcelamentos ativos que contenham apenas INSS vencido até 13/10/2026 são encerrados automaticamente com o perdão (LC nº 238/2026). Parcelamentos mistos (com ICMS, ISS ou débitos posteriores) têm o saldo recalculado automaticamente. Para novos acordos do saldo restante, o parcelamento ordinário da Receita vai até 60 vezes, com parcela mínima de R$ 50,00.',
+    steps: [
+      'Antes de abrir um novo parcelamento, aguarde a atualização dos sistemas em janeiro de 2027 (até 10/01/2027) e confira no Regularize (código 1573) e no e-CAC para não parcelar INSS que será baixado de ofício.',
+      'Se o cliente já tinha parcelamento ativo: confirme se era só INSS elegível (será encerrado automaticamente) ou misto (será recalculado abatendo a parte perdoada). Lembre que parcelas já pagas não são devolvidas.',
+      'Para o saldo restante (ICMS, ISS ou competências após 13/10/2026), solicite o parcelamento ordinário no Portal do Simples Nacional ("Parcelamento - MEI") ou e-CAC: até 60 parcelas, parcela mínima de R$ 50,00, um pedido por ano-calendário.',
+      'Para validar o acordo, entregue as DASN-SIMEI pendentes e garanta o pagamento da primeira parcela no prazo. Para débitos inscritos em Dívida Ativa, consulte as opções disponíveis no portal Regularize (PGFN).',
+    ],
+    clientMessage:
+      'Olá, [Nome]. Sobre os parcelamentos do MEI: antes de fechar um novo acordo, é prudente aguardarmos a atualização dos sistemas até 10/01/2027 para conferir o que será baixado automaticamente pelo perdão de INSS (vencidos até 13/10/2026). Caso exista parcelamento ativo misto, o saldo restante será recalculado; já para valores fora do perdão, o parcelamento ordinário permite até 60 vezes com parcela mínima de R$ 50,00. Assim que validarmos o extrato, alinho o melhor caminho com você.',
+    deadline: 'Conferir recálculo a partir de 10/01/2027 · Parcelamento ordinário: até 60x (mín. R$ 50,00)',
+    warningTitle: 'Atenção aos valores já pagos e à manutenção do perdão',
+    warning:
+      'Valores pagos em parcelas anteriores não são restituídos. Se o CNPJ do MEI estiver ativo, atrasar o DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027) cancela o perdão e retoma as dívidas antigas.',
+    keywords: [
+      'parcelamento',
+      'parcelar',
+      'parcelamentos',
+      '60 vezes',
+      '60x',
+      '50,00',
+      'parcela mínima',
+      'ordinário',
+      'ativo',
+      'misto',
+      'recalculado',
+      'encerrado',
+      'dívida',
+      'divida',
+      'regularize',
+      'ecac',
+      'e-cac',
+      'pgfn',
+      'icms',
+      'iss',
+      '1573',
     ],
   },
   {
@@ -662,64 +708,73 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
     id: 'script-cobrar-das',
     number: 1,
     title: 'Cobrar DAS do mês',
-    summary: 'Lembrete acolhedor e objetivo do vencimento no dia 20, confirmando no PGMEI em jan/fev de 2027.',
+    summary: 'Lembrete cordial e objetivo do vencimento no dia 20, confirmando o valor no PGMEI em jan/fev de 2027.',
     message:
-      'Olá, [Nome]! Tudo bem por aí?\n\nPassando com carinho só para te lembrar que o DAS do seu MEI referente a [Mês/Ano] vence dia 20/[Mês]/[Ano]. Em janeiro e fevereiro de 2027 eu sempre confirmo o valor certinho direto no PGMEI antes de te enviar, para você não ter nenhuma surpresa.\n\nSegue a guia: [Link ou anexo].\nQualquer dúvida ou se precisar de apoio neste mês, é só me responder por aqui.',
+      'Olá, [Nome]. Tudo bem?\n\nLembrete sobre o DAS do seu MEI referente a [Mês/Ano], com vencimento em 20/[Mês]/[Ano]. Em janeiro e fevereiro de 2027, confirmo o valor diretamente no PGMEI antes do envio para garantir que você receba a guia correta.\n\nSegue o documento: [Link ou anexo].\nFico à disposição caso precise de algum esclarecimento.',
     keywords: ['das', 'cobrar', 'vencimento', 'dia 20', 'pgmei', 'guia', 'boleto'],
   },
   {
     id: 'script-pedir-documentos',
     number: 2,
     title: 'Pedir documentos do mês',
-    summary: 'Pedido gentil e direto das notas, comprovantes e faturamento do mês.',
+    summary: 'Solicitação profissional das notas emitidas, comprovantes e faturamento mensal.',
     message:
-      'Olá, [Nome]! Espero que sua semana esteja correndo bem.\n\nQuando você conseguir um tempinho, pode me enviar até o dia [Dia] as notas emitidas, os comprovantes e o total faturado em [Mês/Ano]? Com isso eu deixo seu acompanhamento em dia e cuido para que você fique sempre seguro em relação ao limite do MEI em 2027.\n\nObrigado pela parceria de sempre!',
+      'Olá, [Nome]. Tudo bem?\n\nPara concluirmos o fechamento de [Mês/Ano], peço que me envie até o dia [Dia] as notas emitidas, os comprovantes e o total faturado no período. Com esses dados, mantenho suas obrigações em dia e o acompanhamento do limite do MEI atualizado para 2027.\n\nObrigado pela atenção. Qualquer dúvida, estou à disposição.',
     keywords: ['documentos', 'notas', 'comprovantes', 'faturamento', 'fechamento', 'mensal'],
   },
   {
     id: 'script-risco-desenquadramento',
     number: 3,
     title: 'Avisar risco de desenquadramento',
-    summary: 'Conversa preventiva e tranquila quando a projeção passa do teto de R$ 110 mil em 2027.',
+    summary: 'Comunicação preventiva e objetiva quando a projeção ultrapassa o teto de R$ 110 mil em 2027.',
     message:
-      'Olá, [Nome], tudo bem? Queria primeiro te parabenizar pelo movimento do seu negócio!\n\nAcompanhando seus números até [Mês], vi que a projeção anual está acima do teto do MEI de R$ 110 mil em 2027. Não precisa se preocupar: quando olhamos isso com antecedência, conseguimos planejar o próximo passo com calma e evitar qualquer surpresa.\n\nPodemos conversar rapidamente nesta semana? Qual dia e horário ficam melhores para você?',
+      'Olá, [Nome]. Tudo bem?\n\nNo acompanhamento do seu faturamento até [Mês], identifiquei que a projeção anual está acima do limite do MEI de R$ 110 mil para 2027. Identificando isso com antecedência, conseguimos avaliar o cenário e planejar a transição de forma segura, sem imprevistos.\n\nPodemos agendar uma conversa breve esta semana? Por favor, me informe o melhor dia e horário para você.',
     keywords: ['desenquadramento', 'teto', '110 mil', 'risco', 'projeção', 'simples nacional'],
   },
   {
     id: 'script-janela-reenquadramento',
     number: 4,
     title: 'Avisar janela de reenquadramento',
-    summary: 'Aviso cuidadoso sobre a janela de 4 a 29/01/2027 para quem faturou até R$ 110 mil em 2026.',
+    summary: 'Orientação sobre o prazo de 4 a 29/01/2027 para quem faturou até R$ 110 mil em 2026.',
     message:
-      'Olá, [Nome], tudo bem? Estou passando porque janeiro traz uma oportunidade importante para quem ultrapassou o limite antigo em 2026.\n\nEntre 4 e 29 de janeiro de 2027 abre o prazo para pedir o reenquadramento no MEI, para casos elegíveis de quem faturou até R$ 110 mil no ano passado. Prefiro olhar sua situação com cuidado antes para te orientar direitinho e não perdermos o prazo.\n\nVocê consegue confirmar até [Data] se podemos revisar isso juntos?',
+      'Olá, [Nome]. Tudo bem?\n\nEntre 4 e 29 de janeiro de 2027 estará aberto o prazo para solicitação de reenquadramento no MEI, aplicável aos casos elegíveis de quem faturou até R$ 110 mil em 2026. Antes de qualquer procedimento, precisamos revisar sua situação fiscal para confirmar os requisitos e não perder a janela.\n\nConsegue confirmar até [Data] se podemos fazer essa análise?',
     keywords: ['reenquadramento', 'janela', '4 a 29', 'janeiro', '2027', '110 mil', 'cgsn 198', 'consulta optantes'],
   },
   {
     id: 'script-perdao-dividas',
     number: 5,
     title: 'Avisar perdão de dívidas',
-    summary: 'Orientação acolhedora sobre consulta no Regularize a partir de 10/01/2027 e cuidado com golpes.',
+    summary: 'Orientação objetiva sobre conferência no Regularize a partir de 10/01/2027 e prevenção contra golpes.',
     message:
-      'Olá, [Nome], tudo bem? Queria te passar uma orientação tranquila sobre o perdão de dívidas previdenciárias do MEI.\n\nEsse cancelamento acontece de forma automática e gratuita, então desconfie de qualquer mensagem cobrando taxa para liberar. A partir de 10/01/2027 vamos conferir juntos seu extrato no Regularize para ver exatamente o que saiu e o que eventualmente permaneceu em aberto.\n\nPara garantir que você não perca o benefício, o cuidado principal é manter o DAS de janeiro a junho de 2027 em dia. Seguimos juntos acompanhando!',
+      'Olá, [Nome]. Tudo bem?\n\nCompartilho uma orientação importante sobre o perdão das dívidas previdenciárias do MEI: o cancelamento ocorre de forma automática e gratuita, sem exigência de pedido ou taxa. Por segurança, desconsidere qualquer mensagem cobrando valores para liberar o benefício.\n\nA partir de 10/01/2027, farei a conferência do seu extrato no Regularize para confirmar o que foi baixado e se restou alguma pendência. Para manter o benefício, é indispensável pagar em dia o DAS de janeiro a junho de 2027.',
     keywords: ['perdão', 'dívidas', 'regularize', 'ecac', '10/01', '1573', 'pgfn', 'golpe', 'previdenciária'],
   },
   {
     id: 'script-reajuste-honorario',
     number: 6,
     title: 'Reajustar honorário em 2027',
-    summary: 'Comunicação respeitosa e transparente do novo valor mensal para 2027.',
+    summary: 'Comunicação clara e respeitosa sobre a atualização dos honorários para 2027.',
     message:
-      'Olá, [Nome], tudo bem? Obrigado por seguir confiando no meu trabalho ao longo do último ano!\n\nCom a chegada de 2027 e as novas regras que passaram a exigir ainda mais acompanhamento do MEI, atualizamos nossos honorários para continuar cuidando da sua empresa com a mesma atenção e segurança. A partir de [Mês/2027], o valor mensal passa para [Novo valor], com vencimento todo dia [Dia].\n\nSe quiser conversar ou tirar qualquer dúvida, estou por aqui à sua disposição.',
+      'Olá, [Nome]. Tudo bem?\n\nCom as alterações previstas para 2027 e o aumento da rotina de acompanhamento do MEI, realizamos a atualização dos nossos honorários para manter o padrão técnico e a segurança do atendimento. A partir de [Mês/2027], o valor mensal passará a ser [Novo valor], com vencimento todo dia [Dia].\n\nAgradeço pela confiança e fico à disposição caso queira conversar sobre o assunto.',
     keywords: ['honorário', 'reajuste', 'mensalidade', '2027', 'preço', 'valor'],
   },
   {
     id: 'script-boas-vindas',
     number: 7,
     title: 'Boas-vindas a cliente MEI novo',
-    summary: 'Recepção calorosa explicando de forma simples o que enviar todo mês e os prazos fixos.',
+    summary: 'Abertura formal e acolhedora com rotina mensal e prazos fixos.',
     message:
-      'Olá, [Nome]! Seja muito bem-vindo(a)! É um prazer cuidar do acompanhamento do seu MEI a partir de agora.\n\nPara deixar sua rotina bem leve, basta me enviar até o dia [Dia] de cada mês o resumo do que você vendeu ou recebeu. No mais, eu te lembro sempre dos prazos fixos, como o DAS todo dia 20 e a declaração anual até 31/05/2027.\n\nFique à vontade para me chamar sempre que surgir alguma dúvida antes de fechar um negócio ou emitir uma nota. Vamos juntos!',
+      'Olá, [Nome]. Seja bem-vindo(a) ao escritório.\n\nA partir de agora, serei responsável pelo acompanhamento do seu MEI. Para manter nossa rotina organizada, peço que envie até o dia [Dia] de cada mês o resumo das receitas e documentos do período. Os prazos fixos continuam sendo o DAS todo dia 20 e a declaração anual até 31/05/2027.\n\nSempre que tiver dúvidas antes de fechar uma operação ou emitir uma nota fiscal, estou à disposição para orientar.',
     keywords: ['boas-vindas', 'novo cliente', 'onboarding', 'prazos fixos', 'rotina'],
+  },
+  {
+    id: 'script-parcelamentos-mei',
+    number: 8,
+    title: 'Orientar sobre parcelamento do MEI',
+    summary: 'Explicação objetiva sobre parcelamentos ativos, recálculo pelo perdão e novos acordos.',
+    message:
+      'Olá, [Nome]. Tudo bem?\n\nSobre o parcelamento dos débitos do MEI: recomendo aguardarmos a atualização dos sistemas até 10/01/2027 antes de formalizar qualquer novo acordo, para evitar incluir contribuições previdenciárias que serão baixadas automaticamente. Caso exista parcelamento ativo misto, o saldo restante será recalculado pelos órgãos federais.\n\nPara eventuais valores fora do perdão, o parcelamento ordinário permite até 60 parcelas, com mínimo de R$ 50,00. Assim que conferirmos seu extrato, te apresento as opções com clareza.',
+    keywords: ['parcelamento', 'parcelar', '60x', '50,00', 'regularize', 'dívida', 'acordo', 'misto'],
   },
 ];
 

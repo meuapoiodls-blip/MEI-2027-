@@ -6,6 +6,7 @@ import {
   DAS_SCENARIOS_2027,
   FOOTER_DISCLAIMER,
   GUIDE_CARDS,
+  MANUAL_DISCLAIMER,
   WHATSAPP_SCRIPTS,
 } from '../data/guideData';
 import type { GuideCard } from '../types/guide';
@@ -86,9 +87,9 @@ export const EBOOK_CHAPTERS: EbookChapterDef[] = [
   {
     id: 'cap-5',
     number: '05',
-    title: 'Dívidas e perdão previdenciário',
-    subtitle: 'Cancelamento automático até 13/10/2026, código 1573, Regularize e e-CAC',
-    cardIds: ['perdao-dividas-previdenciarias'],
+    title: 'Dívidas, perdão e parcelamentos',
+    subtitle: 'Cancelamento até 13/10/2026, código 1573, parcelamentos ativos e até 60x',
+    cardIds: ['perdao-dividas-previdenciarias', 'parcelamentos-mei'],
     type: 'cards',
   },
   {
@@ -119,7 +120,7 @@ export const EBOOK_CHAPTERS: EbookChapterDef[] = [
     id: 'cap-9',
     number: '09',
     title: 'Scripts de WhatsApp prontos',
-    subtitle: '7 mensagens curtas e profissionais com campos para preencher',
+    subtitle: '8 mensagens profissionais e objetivas com campos para preencher',
     type: 'scripts',
   },
   {
@@ -155,64 +156,124 @@ function getCardById(id: string): GuideCard | undefined {
 }
 
 function drawCoverPage(doc: jsPDF) {
-  // Clean deep-navy to brand-blue geometric editorial cover
-  doc.setFillColor(...DEEP_NAVY);
+  // Deep navy architectural base
+  doc.setFillColor(11, 33, 84); // #0B2154
   doc.rect(0, 0, PAGE_W, PAGE_H, 'F');
 
-  // Crisp upper brand blue field
-  doc.setFillColor(...BRAND_BLUE);
-  doc.rect(0, 0, PAGE_W, 198, 'F');
+  // Subtle vertical editorial margin stripe on left
+  doc.setFillColor(29, 99, 255); // #1D63FF
+  doc.rect(0, 0, 8, PAGE_H, 'F');
 
-  // Subtle geometric decorative bars (architectural accent, no clutter)
+  // Upper crisp royal-blue cover field with layered architectural blocks
+  doc.setFillColor(22, 78, 212);
+  doc.rect(8, 0, PAGE_W - 8, 178, 'F');
+
+  doc.setFillColor(29, 99, 255);
+  doc.rect(8, 0, 146, 178, 'F');
+
+  // Subtle geometric precision lines (accounting ledger motif) on right side
+  doc.setDrawColor(96, 165, 250);
+  doc.setLineWidth(0.25);
+  for (let gx = 154; gx <= 204; gx += 10) {
+    doc.line(gx, 0, gx, 178);
+  }
+  for (let gy = 22; gy <= 170; gy += 18) {
+    doc.line(154, gy, PAGE_W, gy);
+  }
+
+  // Highlighted geometric accent square
+  doc.setFillColor(59, 130, 246);
+  doc.rect(164, 40, 30, 36, 'F');
+  doc.setFillColor(147, 197, 253);
+  doc.rect(164, 112, 20, 4, 'F');
   doc.setFillColor(255, 255, 255);
-  doc.rect(MARGIN_X, 26, 26, 2.2, 'F');
+  doc.rect(164, 121, 32, 1.5, 'F');
 
-  // Top translucent-look light panel for subtle depth
-  doc.setFillColor(45, 112, 255);
-  doc.rect(142, 0, 68, 198, 'F');
+  // Subtle diagonal white cut accent at seam
+  doc.setFillColor(255, 255, 255);
+  doc.rect(22, 24, 24, 1.8, 'F');
 
-  doc.setFillColor(20, 74, 210);
-  doc.rect(164, 130, 46, 68, 'F');
-
-  // Edition line
-  doc.setTextColor(220, 232, 255);
+  // Framed edition label
+  doc.setDrawColor(191, 219, 254);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(22, 32, 42, 7.5, 1.5, 1.5, 'D');
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(10);
-  doc.text('GUIA DIGITAL DO CONTADOR  ·  EDIÇÃO 2027', MARGIN_X, 40);
+  doc.setFontSize(8.2);
+  doc.setTextColor(239, 246, 255);
+  doc.text('EDIÇÃO 2027', 43, 37, { align: 'center' });
 
-  // Main giant title
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.5);
+  doc.setTextColor(219, 234, 254);
+  doc.text('GUIA DIGITAL DO CONTADOR', 69, 37);
+
+  // Main giant display title
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(46);
-  doc.text('MEI 2027', MARGIN_X, 82);
-  doc.text('Sem Travar', MARGIN_X, 100);
+  doc.setFontSize(52);
+  doc.text('MEI 2027', 22, 78);
+  doc.setFontSize(42);
+  doc.text('Sem Travar', 22, 96);
 
   // Accent rule
-  doc.setFillColor(191, 219, 254);
-  doc.rect(MARGIN_X, 112, 48, 1.5, 'F');
+  doc.setFillColor(147, 197, 253);
+  doc.rect(22, 106, 56, 1.6, 'F');
 
-  // Subtitle & description
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(16);
+  // Subtitle
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(15);
   doc.setTextColor(239, 246, 255);
-  doc.text(sanitizePdfText(APP_SUBTITLE), MARGIN_X, 128, { maxWidth: 145 });
+  doc.text('Guia rápido do contador', 22, 120);
 
-  doc.setFontSize(11);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10.5);
   doc.setTextColor(219, 234, 254);
   const coverIntro = sanitizePdfText(
-    'Consulta rápida em menos de 1 minuto durante o atendimento ao cliente MEI: novo teto, DAS com os dois cenários, DASN-SIMEI, desenquadramento, perdão de dívidas previdenciárias, nota fiscal, até 2 empregados, Reforma Tributária, scripts de WhatsApp e calendário completo.'
+    `${APP_SUBTITLE} Consultas diretas de DAS, DASN-SIMEI, desenquadramento, dívidas, parcelamentos, nota fiscal, até 2 empregados e Reforma Tributária.`
   );
-  doc.text(coverIntro, MARGIN_X, 152, { maxWidth: 132, lineHeightFactor: 1.5 });
+  doc.text(coverIntro, 22, 132, { maxWidth: 120, lineHeightFactor: 1.5 });
 
-  // Lower cover section (dark navy) — Legal basis & edition highlights
+  // Clean 3-column summary band right on seam
+  const bandY = 178;
+  doc.setFillColor(14, 47, 122);
+  doc.rect(8, bandY, PAGE_W - 8, 28, 'F');
+  doc.setDrawColor(59, 130, 246);
+  doc.setLineWidth(0.35);
+  doc.line(8, bandY, PAGE_W, bandY);
+  doc.line(8, bandY + 28, PAGE_W, bandY + 28);
+
+  const highlights = [
+    { value: `${GUIDE_CARDS.length}`, label: 'CONSULTAS RÁPIDAS' },
+    { value: `${WHATSAPP_SCRIPTS.length}`, label: 'SCRIPTS PROFISSIONAIS' },
+    { value: '12', label: 'MESES DE CALENDÁRIO' },
+  ];
+  const hColW = (PAGE_W - 22) / 3;
+  highlights.forEach((item, idx) => {
+    const cx = 22 + idx * hColW;
+    if (idx > 0) {
+      doc.setDrawColor(37, 99, 235);
+      doc.setLineWidth(0.3);
+      doc.line(cx - 8, bandY + 6, cx - 8, bandY + 22);
+    }
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(18);
+    doc.setTextColor(255, 255, 255);
+    doc.text(item.value, cx, bandY + 13.5);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(191, 219, 254);
+    doc.text(item.label, cx, bandY + 20);
+  });
+
+  // Official bases list on lower deep navy panel
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.5);
+  doc.setFontSize(8.5);
   doc.setTextColor(147, 197, 253);
-  doc.text('ATUALIZADO EM DEZEMBRO DE 2026', MARGIN_X, 220);
+  doc.text('REFERÊNCIAS LEGAIS CONFERIDAS EM DEZEMBRO DE 2026', 22, 222);
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(10);
-  doc.setTextColor(241, 245, 249);
+  doc.setFontSize(9.2);
+  doc.setTextColor(226, 232, 240);
   const bases = [
     'Lei Complementar nº 238, de 21/10/2026',
     'Resolução CGSN nº 198, de 16/11/2026 (art. 144-G)',
@@ -220,21 +281,27 @@ function drawCoverPage(doc: jsPDF) {
     'Portaria Conjunta RFB/PGFN nº 740, de 22/10/2026',
     'Decreto nº 13.140/2026 e Decreto nº 13.219/2026',
   ];
-  let by = 230;
+  let by = 231;
   bases.forEach((line) => {
-    doc.text(sanitizePdfText(`·  ${line}`), MARGIN_X, by);
-    by += 6.2;
+    doc.text(sanitizePdfText(`·  ${line}`), 22, by);
+    by += 5.4;
   });
 
-  // Footer strip on cover
-  doc.setDrawColor(59, 130, 246);
-  doc.setLineWidth(0.3);
-  doc.line(MARGIN_X, 271, PAGE_W - MARGIN_X, 271);
+  // Prominent mandatory disclaimer box at the bottom of the cover
+  doc.setFillColor(18, 49, 118);
+  doc.setDrawColor(96, 165, 250);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(22, 264, PAGE_W - 38, 19, 2, 2, 'FD');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
+  doc.setFontSize(7.5);
+  doc.setTextColor(191, 219, 254);
+  doc.text('AVISO IMPORTANTE', 27, 270.5);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
   doc.setTextColor(255, 255, 255);
-  doc.text('11 CAPÍTULOS  ·  SCRIPTS DE WHATSAPP  ·  CALENDÁRIO 2027', MARGIN_X, 280);
+  doc.text(sanitizePdfText(MANUAL_DISCLAIMER), 27, 276.5, { maxWidth: PAGE_W - 48 });
 }
 
 function drawBackCover(doc: jsPDF) {
@@ -421,6 +488,15 @@ function drawTocPage(doc: jsPDF, entries: TocEntry[]) {
     tipY + 14.5,
     { maxWidth: CONTENT_W - 12, lineHeightFactor: 1.4 }
   );
+
+  doc.setDrawColor(...BORDER_LIGHT);
+  doc.setLineWidth(0.25);
+  doc.line(MARGIN_X, PAGE_H - 13, PAGE_W - MARGIN_X, PAGE_H - 13);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(6.8);
+  doc.setTextColor(...TEXT_MUTED);
+  doc.text(sanitizePdfText(MANUAL_DISCLAIMER), MARGIN_X, PAGE_H - 8.5);
 }
 
 function drawChapterHeader(doc: jsPDF, chapter: EbookChapterDef): number {
@@ -1000,15 +1076,15 @@ function addRunningHeadersAndFooters(
     doc.setLineWidth(0.25);
     doc.line(MARGIN_X, 16, PAGE_W - MARGIN_X, 16);
 
-    // Running footer
+    // Running footer with mandatory disclaimer on every content page
     doc.setDrawColor(...BORDER_LIGHT);
     doc.setLineWidth(0.25);
     doc.line(MARGIN_X, PAGE_H - 13, PAGE_W - MARGIN_X, PAGE_H - 13);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.5);
+    doc.setFontSize(6.8);
     doc.setTextColor(...TEXT_MUTED);
-    doc.text('Guia rápido do contador  ·  Atualizado para 2027', MARGIN_X, PAGE_H - 8.5);
+    doc.text(sanitizePdfText(MANUAL_DISCLAIMER), MARGIN_X, PAGE_H - 8.5);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.5);

@@ -5,6 +5,7 @@ import {
   DAS_SCENARIOS_2027,
   FOOTER_DISCLAIMER,
   GUIDE_CARDS,
+  MANUAL_DISCLAIMER,
   WHATSAPP_SCRIPTS,
 } from '../data/guideData';
 import { EBOOK_CHAPTERS } from '../utils/generateEbookPdf';
@@ -14,35 +15,58 @@ export function PrintGuideView() {
     <div className="hidden print:block text-slate-900">
       {/* Página 1: Capa do e-book */}
       <section
-        className="flex flex-col justify-between bg-[#1D63FF] text-white p-10 rounded-none"
+        className="flex flex-col justify-between bg-[#0B2154] text-white overflow-hidden"
         style={{ minHeight: '260mm' }}
       >
-        <div>
+        <div className="bg-[#1D63FF] px-10 py-14 flex-1 flex flex-col justify-center">
           <div className="h-1 w-12 bg-white mb-5" />
-          <p className="text-xs font-bold tracking-widest text-blue-100">
-            GUIA DIGITAL DO CONTADOR · EDIÇÃO 2027
-          </p>
-          <h1 className="mt-8 text-5xl font-bold leading-tight">
-            MEI 2027
-            <br />
-            Sem Travar
-          </h1>
+          <div className="flex items-center gap-3 text-xs font-bold tracking-widest text-blue-100">
+            <span className="border border-blue-200/70 rounded px-2.5 py-1 text-white">
+              EDIÇÃO 2027
+            </span>
+            <span>GUIA DIGITAL DO CONTADOR</span>
+          </div>
+          <h1 className="mt-8 text-6xl font-bold leading-none">MEI 2027</h1>
+          <p className="mt-2 text-5xl font-bold text-blue-50">Sem Travar</p>
           <div className="mt-6 h-0.5 w-20 bg-blue-200" />
-          <p className="mt-6 text-lg text-blue-50 max-w-lg">{APP_SUBTITLE}</p>
-          <p className="mt-6 text-sm text-blue-100 leading-relaxed max-w-lg">
-            Consulta rápida em menos de 1 minuto durante o atendimento ao cliente MEI: novo teto,
-            DAS com dois cenários, DASN-SIMEI, desenquadramento, perdão previdenciário, nota fiscal,
-            até 2 empregados, Reforma Tributária, scripts de WhatsApp e calendário completo.
+          <p className="mt-5 text-lg font-semibold text-white">Guia rápido do contador</p>
+          <p className="mt-3 text-sm text-blue-100 leading-relaxed max-w-lg">
+            {APP_SUBTITLE} Consultas diretas de DAS, DASN-SIMEI, desenquadramento, dívidas,
+            parcelamentos, nota fiscal, até 2 empregados e Reforma Tributária.
           </p>
         </div>
 
-        <div className="border-t border-blue-300/50 pt-5 text-xs text-blue-50 space-y-1">
-          <p className="font-bold text-white mb-1.5">ATUALIZADO EM DEZEMBRO DE 2026</p>
-          <p>· Lei Complementar nº 238, de 21/10/2026</p>
-          <p>· Resolução CGSN nº 198, de 16/11/2026 (art. 144-G)</p>
-          <p>· Resolução CGSN nº 195, de 21/10/2026 (art. 106-C)</p>
-          <p>· Portaria Conjunta RFB/PGFN nº 740, de 22/10/2026</p>
-          <p>· Decreto nº 13.140/2026 e Decreto nº 13.219/2026</p>
+        <div className="grid grid-cols-3 divide-x divide-blue-700 bg-[#0E2F7A] px-10 py-5 border-y border-blue-500">
+          <div>
+            <p className="text-2xl font-bold tabular-nums">{GUIDE_CARDS.length}</p>
+            <p className="text-[10px] font-bold text-blue-200">CONSULTAS RÁPIDAS</p>
+          </div>
+          <div className="pl-6">
+            <p className="text-2xl font-bold tabular-nums">{WHATSAPP_SCRIPTS.length}</p>
+            <p className="text-[10px] font-bold text-blue-200">SCRIPTS PROFISSIONAIS</p>
+          </div>
+          <div className="pl-6">
+            <p className="text-2xl font-bold tabular-nums">12</p>
+            <p className="text-[10px] font-bold text-blue-200">MESES DE CALENDÁRIO</p>
+          </div>
+        </div>
+
+        <div className="px-10 py-8 space-y-4">
+          <div className="text-xs text-blue-100 space-y-1">
+            <p className="font-bold text-blue-200 mb-1.5">
+              REFERÊNCIAS LEGAIS CONFERIDAS EM DEZEMBRO DE 2026
+            </p>
+            <p>· Lei Complementar nº 238, de 21/10/2026</p>
+            <p>· Resolução CGSN nº 198, de 16/11/2026 (art. 144-G)</p>
+            <p>· Resolução CGSN nº 195, de 21/10/2026 (art. 106-C)</p>
+            <p>· Portaria Conjunta RFB/PGFN nº 740, de 22/10/2026</p>
+            <p>· Decreto nº 13.140/2026 e Decreto nº 13.219/2026</p>
+          </div>
+
+          <div className="rounded-lg border border-blue-400/60 bg-[#123176] p-4">
+            <p className="text-[10px] font-bold text-blue-200">AVISO IMPORTANTE</p>
+            <p className="text-xs text-white font-medium mt-0.5">{MANUAL_DISCLAIMER}</p>
+          </div>
         </div>
       </section>
 
