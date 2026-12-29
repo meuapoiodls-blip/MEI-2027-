@@ -201,11 +201,11 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Oriente que o cancelamento é automático e gratuito: não existe taxa nem formulário, e é preciso alertar contra golpes por SMS ou e-mail.',
       'Aguarde até 10/01/2027 para conferir o extrato: no portal Regularize (PGFN), o código da contribuição previdenciária é 1573; débitos fora da Dívida Ativa são conferidos no e-CAC ou Portal de Serviços da Receita.',
       'Verifique se há ICMS/ISS antigos ou vencimentos após 13/10/2026 (não entram no perdão) e lembre que valores já pagos não são restituídos.',
-      'Para MEI ativo, acompanhe o pagamento em dia do DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027). Se houver ação judicial discutindo esses débitos, é preciso desistir formalmente dela.',
+      'Para MEI ativo, acompanhe o pagamento em dia do DAS de janeiro a junho de 2027 (vencimentos de 22/02 a 20/07/2027). Se houver ação judicial discutindo esses débitos, é preciso desistir formalmente dela.',
     ],
     clientMessage:
       'Olá, [Nome]. Sobre o perdão das dívidas do MEI, você não precisa pagar taxa nem fazer pedido: as contribuições de INSS vencidas até 13/10/2026 serão canceladas automaticamente a partir de 01/01/2027. A partir de 10/01/2027 vamos conferir seu extrato no Regularize (código 1573) e no e-CAC antes de confirmar o que zerou, porque ICMS, ISS e vencimentos mais recentes ficam fora. Para manter o benefício, é fundamental deixar o DAS de janeiro a junho de 2027 em dia.',
-    deadline: 'Conferir extrato até 10/01/2027 · Manter DAS em dia de 20/02 a 20/07/2027',
+    deadline: 'Conferir extrato até 10/01/2027 · Manter DAS em dia de 22/02 a 20/07/2027',
     warningTitle: 'Aviso obrigatório antes de confirmar que zerou',
     warning:
       'O perdão é das contribuições previdenciárias (INSS) vencidas até 13/10/2026; ICMS/ISS de guias antigas e competências vencidas depois dessa data não estão incluídos, e valores já pagos não são restituídos. Confira o extrato (Regularize código 1573 / e-CAC) antes de afirmar que zerou.',
@@ -254,7 +254,7 @@ export const GUIDE_CARDS: GuideCard[] = [
     deadline: 'Conferir recálculo a partir de 10/01/2027 · Parcelamento ordinário: até 60x (mín. R$ 50,00)',
     warningTitle: 'Atenção aos valores já pagos e à manutenção do perdão',
     warning:
-      'Valores pagos em parcelas anteriores não são restituídos. Se o CNPJ do MEI estiver ativo, atrasar o DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027) cancela o perdão e retoma as dívidas antigas.',
+      'Valores pagos em parcelas anteriores não são restituídos. Se o CNPJ do MEI estiver ativo, atrasar o DAS de janeiro a junho de 2027 (vencimentos de 22/02 a 20/07/2027) cancela o perdão e retoma as dívidas antigas.',
     keywords: [
       'parcelamento',
       'parcelar',
@@ -332,8 +332,8 @@ export const GUIDE_CARDS: GuideCard[] = [
       'Antes de passar o valor fechado ao cliente, confirme e emita a guia diretamente no PGMEI.',
     ],
     clientMessage:
-      'Olá, [Nome]. Com o novo salário mínimo de 2027 (R$ 1.743,00), o DAS do MEI terá ajuste a partir da competência de janeiro, que vence em 20/02. Como ainda há definição sobre a entrada do valor fixo de R$ 1,00 de CBS/IBS em janeiro e fevereiro (a cobrança foi adiada para 01/03/2027), estou confirmando cada guia direto no PGMEI antes de enviar, para você pagar o valor certinho.',
-    deadline: '1º DAS com salário mínimo novo: competência janeiro/2027, vencimento 20/02/2027',
+      'Olá, [Nome]. Com o novo salário mínimo de 2027 (R$ 1.743,00), o DAS do MEI terá ajuste a partir da competência de janeiro, que vence em 22/02 (20/02 é sábado). Como ainda há definição sobre a entrada do valor fixo de R$ 1,00 de CBS/IBS em janeiro e fevereiro (a cobrança foi adiada para 01/03/2027), estou confirmando cada guia direto no PGMEI antes de enviar, para você pagar o valor certinho.',
+    deadline: '1º DAS com salário mínimo novo: competência janeiro/2027, vencimento 22/02/2027 (20/02 é sábado)',
     warningTitle: 'Confirmação obrigatória no PGMEI',
     warning:
       'A cobrança de CBS/IBS foi adiada para 01/03/2027 e ainda não está confirmado se o R$ 1,00 entra nas guias de janeiro e fevereiro. Mostre os dois cenários e confirme no PGMEI antes de passar o valor ao cliente.',
@@ -377,24 +377,28 @@ export const GUIDE_CARDS: GuideCard[] = [
     categories: ['das'],
     categoryLabel: 'DAS',
     shortAnswer:
-      'O DAS vence todo dia 20 do mês seguinte, mesmo sem faturamento. A guia de 20/01/2027 ainda é a de dezembro/2026 (valores antigos). O primeiro DAS com salário mínimo novo é o de janeiro/2027, com vencimento em 20/02/2027.',
+      'O DAS vence todo dia 20 do mês seguinte (ou próximo dia útil se cair em sábado, domingo ou feriado sem expediente bancário), mesmo sem faturamento. A guia de 20/01/2027 ainda é a de dezembro/2026 (valores antigos). O primeiro DAS com salário mínimo novo é o de janeiro/2027, com vencimento em 22/02/2027, porque 20/02 é sábado.',
     steps: [
-      'Oriente o cliente que o DAS é obrigatório mesmo nos meses sem faturamento.',
+      'Oriente o cliente que o DAS é obrigatório mesmo nos meses sem faturamento, com vencimento no dia 20 ou próximo dia útil.',
       'Esclareça que o boleto pago em 20/01/2027 refere-se a dezembro/2026, com os valores antigos.',
-      'Reforce que o reajuste pelo salário mínimo de R$ 1.743,00 aparece pela primeira vez na guia de janeiro/2027 (vencimento em 20/02/2027).',
-      'Para quem tem perdão de dívidas previdenciárias, reforce manter em dia o DAS de janeiro a junho de 2027 (vencimentos de 20/02 a 20/07/2027).',
+      'Reforce que o reajuste pelo salário mínimo de R$ 1.743,00 aparece pela primeira vez na guia de janeiro/2027 (vencimento em 22/02/2027, porque 20/02 é sábado).',
+      'Para quem tem perdão de dívidas previdenciárias, reforce manter em dia o DAS de janeiro a junho de 2027 (vencimentos de 22/02 a 20/07/2027).',
     ],
     clientMessage:
-      'Olá, [Nome]. Só para te deixar tranquilo sobre os vencimentos: o DAS vence todo dia 20 do mês seguinte, mesmo nos meses sem faturamento. O boleto de 20/01/2027 ainda é referente a dezembro/2026, com valor antigo. O reajuste do salário mínimo só entra na guia que vence em 20/02/2027.',
-    deadline: 'Todo dia 20 do mês seguinte · 20/01/2027 (dez/26) · 20/02/2027 (jan/27)',
+      'Olá, [Nome]. Só para te deixar tranquilo sobre os vencimentos: o DAS vence todo dia 20 do mês seguinte ou próximo dia útil, mesmo nos meses sem faturamento. O boleto de 20/01/2027 ainda é referente a dezembro/2026, com valor antigo. O reajuste do salário mínimo só entra na guia que vence em 22/02/2027 (20/02 é sábado).',
+    deadline: 'Dia 20 ou próximo dia útil · 20/01/2027 (dez/26) · 22/02/2027 (jan/27)',
     keywords: [
       'vencimento',
       'dia 20',
+      'dia útil',
       'data',
       'das',
       'sem faturamento',
       '20/01',
-      '20/02',
+      '22/02',
+      '22/03',
+      '21/06',
+      '22/11',
       'dezembro',
       'janeiro',
       'fevereiro',
@@ -708,9 +712,9 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
     id: 'script-cobrar-das',
     number: 1,
     title: 'Cobrar DAS do mês',
-    summary: 'Lembrete cordial e objetivo do vencimento no dia 20, confirmando o valor no PGMEI em jan/fev de 2027.',
+    summary: 'Lembrete cordial e objetivo do vencimento no dia 20 ou próximo dia útil, confirmando o valor no PGMEI em jan/fev de 2027.',
     message:
-      'Olá, [Nome]. Tudo bem?\n\nLembrete sobre o DAS do seu MEI referente a [Mês/Ano], com vencimento em 20/[Mês]/[Ano]. Em janeiro e fevereiro de 2027, confirmo o valor diretamente no PGMEI antes do envio para garantir que você receba a guia correta.\n\nSegue o documento: [Link ou anexo].\nFico à disposição caso precise de algum esclarecimento.',
+      'Olá, [Nome]. Tudo bem?\n\nLembrete sobre o DAS do seu MEI referente a [Mês/Ano], com vencimento no dia 20 ou próximo dia útil ([Data]). Em janeiro e fevereiro de 2027, confirmo o valor diretamente no PGMEI antes do envio para garantir que você receba a guia correta.\n\nSegue o documento: [Link ou anexo].\nFico à disposição caso precise de algum esclarecimento.',
     keywords: ['das', 'cobrar', 'vencimento', 'dia 20', 'pgmei', 'guia', 'boleto'],
   },
   {
@@ -764,7 +768,7 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
     title: 'Boas-vindas a cliente MEI novo',
     summary: 'Abertura formal e acolhedora com rotina mensal e prazos fixos.',
     message:
-      'Olá, [Nome]. Seja bem-vindo(a) ao escritório.\n\nA partir de agora, serei responsável pelo acompanhamento do seu MEI. Para manter nossa rotina organizada, peço que envie até o dia [Dia] de cada mês o resumo das receitas e documentos do período. Os prazos fixos continuam sendo o DAS todo dia 20 e a declaração anual até 31/05/2027.\n\nSempre que tiver dúvidas antes de fechar uma operação ou emitir uma nota fiscal, estou à disposição para orientar.',
+      'Olá, [Nome]. Seja bem-vindo(a) ao escritório.\n\nA partir de agora, serei responsável pelo acompanhamento do seu MEI. Para manter nossa rotina organizada, peço que envie até o dia [Dia] de cada mês o resumo das receitas e documentos do período. Os prazos fixos continuam sendo o DAS dia 20 ou próximo dia útil e a declaração anual até 31/05/2027.\n\nSempre que tiver dúvidas antes de fechar uma operação ou emitir uma nota fiscal, estou à disposição para orientar.',
     keywords: ['boas-vindas', 'novo cliente', 'onboarding', 'prazos fixos', 'rotina'],
   },
   {
@@ -779,7 +783,7 @@ export const WHATSAPP_SCRIPTS: WhatsappScript[] = [
 ];
 
 const ROUTINE_TEXT =
-  'DAS dia 20 · relatório mensal de receitas · controle de faturamento acumulado contra o teto';
+  'DAS dia 20 ou próximo dia útil · relatório mensal de receitas · controle de faturamento acumulado contra o teto';
 
 export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
   {
@@ -824,11 +828,11 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
     monthLabel: 'Fevereiro 2027',
     entries: [
       {
-        id: 'cal-20-02',
-        dateLabel: '20/02/2027',
+        id: 'cal-22-02',
+        dateLabel: '22/02/2027',
         title: 'Primeiro DAS com salário mínimo novo (R$ 1.743,00)',
         description:
-          'Competência janeiro/2027 (confirmar no PGMEI antes de passar o valor). Começa a sequência de janeiro a junho em dia (vencimentos de 20/02 a 20/07/2027) para manter o perdão das dívidas previdenciárias.',
+          'Competência janeiro/2027 (confirmar no PGMEI antes de passar o valor). Vence em 22/02/2027 porque 20/02 é sábado. Começa a sequência de janeiro a junho em dia (vencimentos de 22/02 a 20/07/2027) para manter o perdão das dívidas previdenciárias.',
         relatedCardId: 'das-2027',
       },
     ],
@@ -844,6 +848,14 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
         description:
           'Após o adiamento homologado pelo STF, começa a cobrança de CBS/IBS (valor fixo de R$ 1,00/mês no DAS do MEI). Janeiro e fevereiro seguem a regra de 2026.',
         relatedCardId: 'reforma-cronograma-2027',
+      },
+      {
+        id: 'cal-22-03',
+        dateLabel: '22/03/2027',
+        title: 'DAS de fevereiro/2027',
+        description:
+          'Vencimento da competência fevereiro/2027 em 22/03/2027, porque 20/03 é sábado.',
+        relatedCardId: 'vencimento-das',
       },
       {
         id: 'cal-mar-rotina',
@@ -889,6 +901,14 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
     id: 'cal-jun',
     monthLabel: 'Junho 2027',
     entries: [
+      {
+        id: 'cal-21-06',
+        dateLabel: '21/06/2027',
+        title: 'DAS de maio/2027',
+        description:
+          'Vencimento da competência maio/2027 em 21/06/2027, porque 20/06 é domingo.',
+        relatedCardId: 'vencimento-das',
+      },
       {
         id: 'cal-jun-rotina',
         dateLabel: 'Todo mês',
@@ -957,6 +977,14 @@ export const CALENDAR_GROUPS: CalendarMonthGroup[] = [
     id: 'cal-nov',
     monthLabel: 'Novembro 2027',
     entries: [
+      {
+        id: 'cal-22-11',
+        dateLabel: '22/11/2027',
+        title: 'DAS de outubro/2027',
+        description:
+          'Vencimento da competência outubro/2027 em 22/11/2027, porque 20/11 é sábado e feriado.',
+        relatedCardId: 'vencimento-das',
+      },
       {
         id: 'cal-nov-rotina',
         dateLabel: 'Todo mês',
